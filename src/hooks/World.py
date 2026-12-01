@@ -136,15 +136,6 @@ def before_generate_early(world: World, multiworld: MultiWorld, player: int) -> 
     if not has_fates and not has_dungeons and not has_fish and not has_hunts and not has_potd:
         # We're going for a walk, we don't need to worry about restrictive start adjustments
         return
-
-    #   Add one FATE per zone to avoid fill issues
-    if (
-        has_hunts 
-        and not has_dungeons 
-        and not has_fish 
-        and not has_fates
-    ):
-        world.options.fates_per_zone.value = 1
         
 
     #  Restrictive starts solvable with fates
@@ -152,7 +143,6 @@ def before_generate_early(world: World, multiworld: MultiWorld, player: int) -> 
         not has_dungeons
         and not has_fish
         and not has_fatesanity
-        and not has_hunts
         and not has_potd
         and get_int_value(multiworld, player, 'fates_per_zone') < 3
     ):
@@ -163,7 +153,6 @@ def before_generate_early(world: World, multiworld: MultiWorld, player: int) -> 
         not has_dungeons
         and not has_fish
         and not has_fatesanity
-        and not has_hunts
         and has_potd
         and get_int_value(multiworld, player, 'fates_per_zone') < 3
         and not is_option_enabled(multiworld, player, 'deep_dungeon_sanity')
@@ -175,7 +164,6 @@ def before_generate_early(world: World, multiworld: MultiWorld, player: int) -> 
         goal
         and not has_dungeons
         and not has_fatesanity
-        and not has_hunts
         and not has_potd
         and get_int_value(multiworld, player, 'fates_per_zone') < 3
     ):
