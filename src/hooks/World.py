@@ -133,7 +133,7 @@ def before_generate_early(world: World, multiworld: MultiWorld, player: int) -> 
     has_hunts = bool(get_option_value(multiworld, player, 'huntsanity'))
     has_potd = is_option_enabled(multiworld, player, 'include_potd') and has_duties
 
-    if not has_fates and not has_dungeons and not has_fish and not has_hunts and not has_potd:
+    if not has_fates and not has_dungeons and not has_fish and not has_hunts and not has_potd and not goal:
         # We're going for a walk, we don't need to worry about restrictive start adjustments
         return
         
