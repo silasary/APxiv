@@ -141,7 +141,7 @@ def before_generate_early(world: World, multiworld: MultiWorld, player: int) -> 
     #  Restrictive starts solvable with fates
     if (
         not has_dungeons
-        and not has_fish
+        and (goal or not has_fish)
         and not has_fatesanity
         and not has_potd
         and get_int_value(multiworld, player, 'fates_per_zone') < 3
@@ -158,16 +158,6 @@ def before_generate_early(world: World, multiworld: MultiWorld, player: int) -> 
         and not is_option_enabled(multiworld, player, 'deep_dungeon_sanity')
     ):
         world.options.deep_dungeon_sanity.value = True
-
-    #   Goals with no location solvable with fates
-    if (
-        goal
-        and not has_dungeons
-        and not has_fatesanity
-        and not has_potd
-        and get_int_value(multiworld, player, 'fates_per_zone') < 3
-    ):
-        world.options.fates_per_zone.value = 3
 
 
 
