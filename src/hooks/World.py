@@ -138,7 +138,12 @@ def before_generate_early(world: World, multiworld: MultiWorld, player: int) -> 
         return
 
     #add one FATE per zone to avoid fill issues
-    if has_hunts and not has_dungeons and not has_fish and not has_fates:
+    if (
+        has_hunts 
+        and not has_dungeons 
+        and not has_fish 
+        and not has_fates
+    ):
         world.options.fates_per_zone.value = 1
         
 
