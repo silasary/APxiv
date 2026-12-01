@@ -99,27 +99,16 @@ def before_is_category_enabled(multiworld: MultiWorld, player: int, category_nam
 # Use this if you want to override the default behavior of is_option_enabled
 # Return True to enable the item, False to disable it, or None to use the default behavior
 def before_is_item_enabled(multiworld: MultiWorld, player: int, item: dict[str, Any]) -> bool | None:
-    from .Data import BOSS_GOAL_DATA
-    item_name = item.get('name', '')
-
-    for duty_name, _, _ in BOSS_GOAL_DATA.values():
-        # Disable all boss key/key piece items. The correct one is re-enabled in before_create_items_all
-        if item_name in (f"{duty_name} Key", f"{duty_name} Key Piece"):
-            return False
-        # Disable all boss cleared items. The correct one is placed as a locked item in after_set_rules
-        if item_name == f"{duty_name} Cleared":
-            return False
-
     if "Pomanders" in item.get('category', []):
         if get_int_value(multiworld, player, "duty_difficulty") == 0:
             return False
         if "The Palace of the Dead Pomanders" in item.get('category', []) and Helpers.is_option_enabled(multiworld, player, "include_potd"):
             return True
-        if "Heaven-on-High Pomanders" in item.get('category', []) and Helpers.is_option_enabled(multiworld, player, "include_hoh"):
+        if "Heaven-on-High Pomanders" in item.get('category', []) and Helpers.is_option_enabled(multiworld, player, "include_hoh") and get_int_value(multiworld, player, "level_cap") > 60:
             return True
-        if "Eureka Orthos Protomanders" in item.get('category', []) and Helpers.is_option_enabled(multiworld, player, "include_eo"):
+        if "Eureka Orthos Protomanders" in item.get('category', []) and Helpers.is_option_enabled(multiworld, player, "include_eo") and get_int_value(multiworld, player, "level_cap") > 80:
             return True
-        if "Pilgrim's Traverse Pomanders" in item.get('category', []) and Helpers.is_option_enabled(multiworld, player, "include_pt"):  # noqa: SIM103
+        if "Pilgrim's Traverse Pomanders" in item.get('category', []) and Helpers.is_option_enabled(multiworld, player, "include_pt") and get_int_value(multiworld, player, "level_cap") > 90:  # noqa: SIM103
             return True
         return False  # If it made it this far, none of the Deep Dungeons that use it are enabled.
 
@@ -129,6 +118,8 @@ def before_is_item_enabled(multiworld: MultiWorld, player: int, item: dict[str, 
 # Return True to enable the location, False to disable it, or None to use the default behavior
 def before_is_location_enabled(multiworld: MultiWorld, player: int, location: dict[str, Any]) -> bool | None:
     if location.get('victory'):  # This should get fixed in the main code
+        return True
+    if location.get("duty_name") in multiworld.worlds[player].forced_duties:
         return True
     if location.get("duty_name") in multiworld.worlds[player].skipped_duties:
         return False
