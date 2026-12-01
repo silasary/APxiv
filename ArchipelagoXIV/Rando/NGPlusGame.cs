@@ -20,6 +20,7 @@ namespace ArchipelagoXIV.Rando
         private long GoalCount;
         private long McGuffinCount;
         private long BossKeyPiecesNeeded;
+        private long BossKeyPiecesAmount;
         private long BossKeyCollected = 0;
         private string BossKeyItemName = "";
 
@@ -88,6 +89,8 @@ namespace ArchipelagoXIV.Rando
                 this.ExtraDungeonChecks = (long)extra_dungeon_checks;
             if (SlotData.TryGetValue("boss_key_pieces", out var boss_key_pieces))
                 this.BossKeyPiecesNeeded = (long)boss_key_pieces;
+            if (SlotData.TryGetValue("boss_key_pieces_amount", out var boss_key_pieces_amount))
+                this.BossKeyPiecesAmount = (long)boss_key_pieces_amount;
             if (SlotData.TryGetValue("boss_key_item", out var boss_key_item))
                 this.BossKeyItemName = boss_key_item as string ?? "";
 
@@ -108,7 +111,7 @@ namespace ArchipelagoXIV.Rando
             {
                 var collected = BossKeyCollected;
 
-                if (BossKeyPiecesNeeded == 1)
+                if (BossKeyPiecesAmount == 1)
                     return $"{baseString} [Key: {(collected >= 1 ? "obtained" : "missing")}]";
 
                 return $"{baseString} [{collected}/{BossKeyPiecesNeeded} key pieces]";
