@@ -474,11 +474,6 @@ def before_create_items_filler(
 
         reduced_item_pool.append(item)
 
-    if is_fishing_enabled(multiworld, player) and seen_levels["5 FSH Levels"] == 0:
-        fish_count = 0
-        while fish_count < level_cap:
-            multiworld.push_precollected("5 FSH Levels")
-            fish_count += 5
     
     return reduced_item_pool
 
