@@ -428,7 +428,10 @@ def before_create_items_all(item_config: dict[str, int|dict], world: World, mult
         filler_levels = [name for name in filler_levels if name not in prog_levels]
         world.random.shuffle(filler_levels)
         for name in filler_levels:
-            item_config[name] = min(remaining, capped_count)
+            if name in DOL:
+                item_config[name] = min(remaining, dol_capped_count)
+            else:
+                item_config[name] = min(remaining, capped_count)
             item_count += item_config[name]
             remaining = location_count - item_count
             if remaining < capped_count:
@@ -450,6 +453,7 @@ def before_create_items_filler(
     prog_doh = f"5 {world.prog_doh} Levels" if world.prog_doh else ""
     prog_dol = f"5 {world.prog_dol} Levels" if world.prog_dol else ""
     level_cap = get_option_value(multiworld, player, "level_cap") or LevelCap.range_end
+    dol_level_cap = get_option_value(multiworld, player, "dol_level_cap") or LevelCap.range_end
 
     seen_levels = {}
     locations_per_depth = defaultdict(list)
@@ -490,7 +494,9 @@ def before_create_items_filler(
             if item.name == "5 FSH Levels" and seen_levels[item.name] <= 5:
                 multiworld.push_precollected(item)
                 continue
-
+        if item in DOL and item_name_to_item[item.name].get("level", 0) > dol_level_cap:
+            # Do not add the item to the item pool if the level requirement is above the level cap.
+            continue
         if item_name_to_item[item.name].get("level", 0) > level_cap:
             # Do not add the item to the item pool if the level requirement is above the level cap.
             continue
