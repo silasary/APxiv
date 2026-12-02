@@ -283,7 +283,7 @@ def after_create_regions(world: World, multiworld: MultiWorld, player: int):
         access_item = access_items.get(access_item_name)
         # If there is an item for this region and the level requirement is above the level cap, remove all the locations
         # in the region.
-        if access_item is not None and access_item.get("level", 0) > min(level_cap, dol_level_cap):
+        if access_item is not None and access_item.get("level", 0) > max(level_cap, dol_level_cap):
             # print(f"Removing all locations in region {region.name} from {player}'s world")
             for location in list(region.locations):
                 # print(f"  Removing {location.name}")
