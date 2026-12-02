@@ -2,171 +2,226 @@
     {
         "abbreviation": "PLD",
         "id": 5000,
-        "name": "5 PLD Levels"
+        "name": "5 PLD Levels",
+        "Tank": true,
+        "DoWoM": true
     },
     {
         "abbreviation": "WAR",
         "id": 5001,
-        "name": "5 WAR Levels"
+        "name": "5 WAR Levels",
+        "Tank": true,
+        "DoWoM": true
     },
     {
         "abbreviation": "DRK",
         "id": 5002,
-        "name": "5 DRK Levels"
+        "name": "5 DRK Levels",
+        "Tank": true,
+        "DoWoM": true
     },
     {
         "abbreviation": "GNB",
         "id": 5003,
-        "name": "5 GNB Levels"
+        "name": "5 GNB Levels",
+        "Tank": true,
+        "DoWoM": true
     },
     {
         "abbreviation": "WHM",
         "id": 5004,
-        "name": "5 WHM Levels"
+        "name": "5 WHM Levels",
+        "Healer": true,
+        "DoWoM": true
     },
     {
         "abbreviation": "SCH",
         "id": 5005,
-        "name": "5 SCH Levels"
+        "name": "5 SCH Levels",
+        "Healer": true,
+        "DoWoM": true
     },
     {
         "abbreviation": "AST",
         "id": 5006,
-        "name": "5 AST Levels"
+        "name": "5 AST Levels",
+        "Healer": true,
+        "DoWoM": true
     },
     {
         "abbreviation": "SGE",
         "id": 5007,
-        "name": "5 SGE Levels"
+        "name": "5 SGE Levels",
+        "Healer": true,
+        "DoWoM": true
     },
     {
         "abbreviation": "MNK",
         "id": 5008,
-        "name": "5 MNK Levels"
+        "name": "5 MNK Levels",
+        "Melee DPS": true,
+        "DoWoM": true
     },
     {
         "abbreviation": "DRG",
         "id": 5009,
-        "name": "5 DRG Levels"
+        "name": "5 DRG Levels",
+        "Melee DPS": true,
+        "DoWoM": true
     },
     {
         "abbreviation": "NIN",
         "id": 5010,
-        "name": "5 NIN Levels"
+        "name": "5 NIN Levels",
+        "Melee DPS": true,
+        "DoWoM": true
     },
     {
         "abbreviation": "SAM",
         "id": 5011,
-        "name": "5 SAM Levels"
+        "name": "5 SAM Levels",
+        "Melee DPS": true,
+        "DoWoM": true
     },
     {
         "abbreviation": "RPR",
         "id": 5012,
-        "name": "5 RPR Levels"
+        "name": "5 RPR Levels",
+        "Melee DPS": true,
+        "DoWoM": true
     },
     {
         "abbreviation": "VPR",
         "id": 5013,
-        "name": "5 VPR Levels"
+        "name": "5 VPR Levels",
+        "Melee DPS": true,
+        "DoWoM": true
     },
     {
         "abbreviation": "BRD",
         "id": 5014,
-        "name": "5 BRD Levels"
+        "name": "5 BRD Levels",
+        "Physical Ranged DPS": true,
+        "DoWoM": true
     },
     {
         "abbreviation": "MCH",
         "id": 5015,
-        "name": "5 MCH Levels"
+        "name": "5 MCH Levels",
+        "Physical Ranged DPS": true,
+        "DoWoM": true
     },
     {
         "abbreviation": "DNC",
         "id": 5016,
-        "name": "5 DNC Levels"
+        "name": "5 DNC Levels",
+        "Physical Ranged DPS": true,
+        "DoWoM": true
     },
     {
         "abbreviation": "BLM",
         "id": 5017,
-        "name": "5 BLM Levels"
+        "name": "5 BLM Levels",
+        "Magical Ranged DPS": true,
+        "DoWoM": true
     },
     {
         "abbreviation": "SMN",
         "id": 5018,
-        "name": "5 SMN Levels"
+        "name": "5 SMN Levels",
+        "Magical Ranged DPS": true,
+        "DoWoM": true
     },
     {
         "abbreviation": "RDM",
         "id": 5019,
-        "name": "5 RDM Levels"
+        "name": "5 RDM Levels",
+        "Magical Ranged DPS": true,
+        "DoWoM": true
     },
     {
         "abbreviation": "PCT",
         "id": 5020,
-        "name": "5 PCT Levels"
+        "name": "5 PCT Levels",
+        "Magical Ranged DPS": true,
+        "DoWoM": true
     },
     {
         "abbreviation": "BLU",
         "id": 5021,
-        "name": "5 BLU Levels"
+        "name": "5 BLU Levels",
+        "LimitedJob": true
     },
     {
         "abbreviation": "CRP",
         "id": 5022,
-        "name": "5 CRP Levels"
+        "name": "5 CRP Levels",
+        "DoH": true
     },
     {
         "abbreviation": "BSM",
         "id": 5023,
-        "name": "5 BSM Levels"
+        "name": "5 BSM Levels",
+        "DoH": true
     },
     {
         "abbreviation": "ARM",
         "id": 5024,
-        "name": "5 ARM Levels"
+        "name": "5 ARM Levels",
+        "DoH": true
     },
     {
         "abbreviation": "GSM",
         "id": 5025,
-        "name": "5 GSM Levels"
+        "name": "5 GSM Levels",
+        "DoH": true
     },
     {
         "abbreviation": "LTW",
         "id": 5026,
-        "name": "5 LTW Levels"
+        "name": "5 LTW Levels",
+        "DoH": true
     },
     {
         "abbreviation": "WVR",
         "id": 5027,
-        "name": "5 WVR Levels"
+        "name": "5 WVR Levels",
+        "DoH": true
     },
     {
         "abbreviation": "ALC",
         "id": 5028,
-        "name": "5 ALC Levels"
+        "name": "5 ALC Levels",
+        "DoH": true
     },
     {
         "abbreviation": "CUL",
         "id": 5029,
-        "name": "5 CUL Levels"
+        "name": "5 CUL Levels",
+        "DoH": true
     },
     {
         "abbreviation": "MIN",
         "id": 5030,
-        "name": "5 MIN Levels"
+        "name": "5 MIN Levels",
+        "DoL": true
     },
     {
         "abbreviation": "BTN",
         "id": 5031,
-        "name": "5 BTN Levels"
+        "name": "5 BTN Levels",
+        "DoL": true
     },
     {
         "abbreviation": "FSH",
         "id": 5032,
-        "name": "5 FSH Levels"
+        "name": "5 FSH Levels",
+        "DoL": true
     },
     {
         "name": "5 BST Levels",
         "id": 5033,
-        "abbreviation": "BST"
+        "abbreviation": "BST",
+        "LimitedJob": true
     }
 ]

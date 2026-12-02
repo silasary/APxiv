@@ -62,6 +62,10 @@ class ItemDict(TypedDict):
     filler: NotRequired[bool | None]
 
     abbreviation: NotRequired[str]
+    DoWoM: NotRequired[bool | None]
+    DoH: NotRequired[bool | None]
+    DoL: NotRequired[bool | None]
+    LimitedJob: NotRequired[bool | None]
 
 
 # called after the game.json file has been loaded
@@ -529,11 +533,16 @@ def after_load_item_file(item_table: list[ItemDict]) -> list[ItemDict]:
         max_level = LIMITED_LEVEL_CAPS.get(job['abbreviation'], LEVEL_CAP)
         n = int(max_level / 5)
 
-        category = 'DoW/DoM'
-        if job["abbreviation"] in DOH:
+        if job.get("DoWoM"):
+            category = 'DoW/DoM'
+        elif job.get("DoH"):
             category = 'DoH'
-        elif job["abbreviation"] in DOL:
+        elif job.get("DoL"):
             category = 'DoL'
+        elif job.get("LimitedJob"):
+            category = 'Limited Job'
+        else:
+            raise ValueError(f"Unknown job type for job: {job['name']}")
         job.update({
             "category": ["Class Level", category],
             "count": 0,
