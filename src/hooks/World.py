@@ -396,7 +396,7 @@ def before_create_items_all(item_config: dict[str, int|dict], world: World, mult
             if remaining < dol_capped_count:
                 break
             item_config[name] = {ItemClassification.progression_skip_balancing: dol_capped_count}
-            item_count += capped_count
+            item_count += dol_capped_count
         else:
             if remaining < capped_count:
                 break
