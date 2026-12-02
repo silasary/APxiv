@@ -362,7 +362,7 @@ def before_create_items_all(item_config: dict[str, int|dict], world: World, mult
     dol_level_cap = get_int_value(multiworld, player, "dol_level_cap") or LevelCap.range_end
     actual_level_cap = max([int(location_name_to_location[l.name].get("level", 0)) for l in world.get_locations()])
     capped_count = math.ceil(min(level_cap, actual_level_cap) / 5)
-    dol_capped_count = capped_count = math.ceil(min(dol_level_cap, actual_level_cap) / 5)
+    dol_capped_count = math.ceil(min(dol_level_cap, actual_level_cap) / 5)
     prog_levels = world.prog_levels
 
     remaining = location_count - item_count - capped_count
