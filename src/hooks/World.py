@@ -254,6 +254,9 @@ def after_create_regions(world: World, multiworld: MultiWorld, player: int):
         locationNamesToRemove.extend(UNREASONABLE_FATES)
 
     level_cap = get_option_value(multiworld, player, "level_cap") or LevelCap.range_end
+    dol_level_cap = get_option_value(multiworld, player, "dol_level_cap") or LevelCap.range_end
+    if not is_option_enabled(multiworld, player, 'fishsanity'):
+        dol_level_cap = level_cap
 
 
     # Find all region access items.
@@ -280,7 +283,7 @@ def after_create_regions(world: World, multiworld: MultiWorld, player: int):
         access_item = access_items.get(access_item_name)
         # If there is an item for this region and the level requirement is above the level cap, remove all the locations
         # in the region.
-        if access_item is not None and access_item.get("level", 0) > level_cap:
+        if access_item is not None and access_item.get("level", 0) > min(level_cap, dol_level_cap):
             # print(f"Removing all locations in region {region.name} from {player}'s world")
             for location in list(region.locations):
                 # print(f"  Removing {location.name}")
