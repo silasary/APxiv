@@ -356,8 +356,10 @@ def before_create_items_all(item_config: dict[str, int|dict], world: World, mult
         world.get_location(goal_data.location_name).place_locked_item(world.create_item(goal_data.trophy_name))
 
     level_cap = get_int_value(multiworld, player, "level_cap") or LevelCap.range_end
+    dol_level_cap = get_int_value(multiworld, player, "dol_level_cap") or LevelCap.range_end
     actual_level_cap = max([int(location_name_to_location[l.name].get("level", 0)) for l in world.get_locations()])
     capped_count = math.ceil(min(level_cap, actual_level_cap) / 5)
+    dol_capped_count = capped_count = math.ceil(min(dol_level_cap, actual_level_cap) / 5)
     prog_levels = world.prog_levels
 
     remaining = location_count - item_count - capped_count
@@ -387,14 +389,20 @@ def before_create_items_all(item_config: dict[str, int|dict], world: World, mult
     first = True
     for name in prog_levels:
         remaining = location_count - item_count
-        if remaining < capped_count:
-            break
-        if first:
-            item_config[name] = {ItemClassification.progression: capped_count}
+        if name in DOL:
+            if remaining < dol_capped_count:
+                break
+            item_config[name] = {ItemClassification.progression_skip_balancing: dol_capped_count}
+            item_count += capped_count
         else:
-            item_config[name] = {ItemClassification.progression_skip_balancing: capped_count}
-        item_count += capped_count
-        first = False
+            if remaining < capped_count:
+                break
+            if first:
+                item_config[name] = {ItemClassification.progression: capped_count}
+            else:
+                item_config[name] = {ItemClassification.progression_skip_balancing: capped_count}
+            item_count += capped_count
+            first = False
 
     remaining = location_count - item_count
     if remaining > 0:
