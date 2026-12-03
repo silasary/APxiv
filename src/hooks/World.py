@@ -166,7 +166,7 @@ def before_generate_early(world: World, multiworld: MultiWorld, player: int) -> 
     ):
         logging.info(
                     f"Allow Big Fish is disabled in host.yaml."
-                    f" Setting Fishsanity to Timed Fish")}")
+                    f" Setting Fishsanity to Timed Fish")
         world.options.fishsanity.value = 2
 
 
