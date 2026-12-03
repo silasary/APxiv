@@ -164,6 +164,9 @@ def before_generate_early(world: World, multiworld: MultiWorld, player: int) -> 
         get_int_value(multiworld, player, 'fishsanity') == 3
         and not getattr(multiworld.worlds[player].settings, "allow_big_fish", True)
     ):
+        logging.info(
+                    f"Allow Big Fish is disabled in host.yaml."
+                    f" Setting Fishsanity to Timed Fish")}")
         world.options.fishsanity.value = 2
 
 
