@@ -24,7 +24,7 @@ from ..Helpers import get_option_value, is_option_enabled
 from ..Items import ManualItem, item_name_to_item
 from ..Locations import victory_names, location_name_to_location
 from .Data import UNREASONABLE_FATES, categorizedLocationNames, bait_to_fish, FILLER_NAMES, FILLER_WEIGHTS
-from .Helpers import get_int_value, is_fishing_enabled, get_excluded_jobs, get_set_value
+from .Helpers import get_int_value, get_excluded_jobs, get_set_value
 from .Options import LevelCap
 from .common import BOSS_GOAL_DATA, CASTER, DOH, HEALERS, MELEE, RANGED, TANKS
 
@@ -370,8 +370,15 @@ def before_create_items_all(item_config: dict[str, int|dict], world: World, mult
 
     item_count += item_config['Memory of a Distant World']
 
-    if is_fishing_enabled(multiworld, player):
+    if is_option_enabled(multiworld, player, "fishsanity"):
         prog_levels = ['5 FSH Levels'] + prog_levels
+    elif is_option_enabled(multiworld, player, "include_ocean_fishing"):
+         if level_cap >= 60:
+             fsh_count = 60 // 5
+         else:
+             fsh_count = 1
+         item_config['5 FSH Levels'] = fsh_count
+         item_count += fsh_count
 
     remaining = location_count - item_count
     if remaining < 50:
