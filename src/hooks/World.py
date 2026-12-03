@@ -133,19 +133,16 @@ def before_generate_early(world: World, multiworld: MultiWorld, player: int) -> 
     has_hunts = bool(get_option_value(multiworld, player, 'huntsanity'))
     has_potd = is_option_enabled(multiworld, player, 'include_potd') and has_duties
 
-    if not has_fates and not has_dungeons and not has_fish and not has_hunts and not has_potd:
+    if not has_fates and not has_duties and not has_fish and not has_hunts and not has_potd and not goal:
         # We're going for a walk, we don't need to worry about restrictive start adjustments
         return
-
-    # if has_hunts and not has_dungeons and not has_fish and (not has_fates or fate_count < 2):
-    #     raise OptionError("Enable at least 2 fates per zone, or other locations, to use huntsanity.")
+        
 
     #  Restrictive starts solvable with fates
     if (
         not has_dungeons
-        and not has_fish
+        and (goal or not has_fish)
         and not has_fatesanity
-        and not has_hunts
         and not has_potd
         and get_int_value(multiworld, player, 'fates_per_zone') < 3
     ):
@@ -156,13 +153,11 @@ def before_generate_early(world: World, multiworld: MultiWorld, player: int) -> 
         not has_dungeons
         and not has_fish
         and not has_fatesanity
-        and not has_hunts
         and has_potd
         and get_int_value(multiworld, player, 'fates_per_zone') < 3
         and not is_option_enabled(multiworld, player, 'deep_dungeon_sanity')
     ):
         world.options.deep_dungeon_sanity.value = True
-
 
 
 
@@ -494,6 +489,7 @@ def before_create_items_filler(
 
         reduced_item_pool.append(item)
 
+    
     return reduced_item_pool
 
     # Some other useful hook options:

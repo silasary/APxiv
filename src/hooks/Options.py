@@ -38,8 +38,8 @@ class XivLocalItems(LocalItems):
 class OceanFishing(Toggle):
     """
     Ocean Fishing departs once every two real-world hours on a specified route.
-    There are six total routes, four in Eorzea, two in the East.  They do not loop evenly, you may see duplicates before you see all six.
-    This means it will take at least 12 hours to complete all the relevant checks.
+    There are seven total routes, four in Eorzea, three in the East.  They do not loop evenly, you may see duplicates before you see all seven.
+    This means it will take at least 14 hours to complete all the relevant checks.
     This option is absolutely not sync-viable.
     """
     display_name = "Enable Ocean Fishing"
