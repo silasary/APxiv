@@ -28,6 +28,8 @@ from .Helpers import get_int_value, is_fishing_enabled, get_excluded_jobs, get_s
 from .Options import LevelCap
 from .common import BOSS_GOAL_DATA, CASTER, DOH, HEALERS, MELEE, RANGED, TANKS
 
+logger = logging.getLogger(__name__)
+
 ########################################################################################
 ## Order of method calls when the world generates:
 ##    1. create_regions - Creates regions and locations
@@ -164,10 +166,9 @@ def before_generate_early(world: World, multiworld: MultiWorld, player: int) -> 
         get_int_value(multiworld, player, 'fishsanity') == 3
         and not getattr(multiworld.worlds[player].settings, "allow_big_fish", True)
     ):
-        logging.info(
-                    f"Allow Big Fish is disabled in host.yaml."
-                    f" Setting Fishsanity to Timed Fish")
         world.options.fishsanity.value = 2
+        logger.warning(f"Allow Big Fish is disabled in host.yaml."
+                       f" Setting Fishsanity to '{world.options.fishsanity}' for player {player} ({world.player_name}")
 
 
 
