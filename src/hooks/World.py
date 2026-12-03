@@ -28,6 +28,8 @@ from .Helpers import get_int_value, is_fishing_enabled, get_excluded_jobs, get_s
 from .Options import LevelCap
 from .common import BOSS_GOAL_DATA, CASTER, DOH, HEALERS, MELEE, RANGED, TANKS
 
+logger = logging.getLogger(__name__)
+
 ########################################################################################
 ## Order of method calls when the world generates:
 ##    1. create_regions - Creates regions and locations
@@ -323,9 +325,9 @@ def before_create_items_all(item_config: dict[str, int|dict], world: World, mult
     goal_data = BOSS_GOAL_DATA.get(goal_name)
     goal_duty_base_name = goal_data.location_name if goal_data else None
     if get_int_value(multiworld, player, "boss_key_pieces") > get_int_value(multiworld, player, "boss_key_pieces_amount") and goal_data:
-        logging.info(
+        logger.info(
             f"Boss Key Pieces required is larger than Boss Key Pieces amount."
-            f" Swapping Boss Key Pieces {get_int_value(multiworld, player, "boss_key_pieces")} and Boss Key Pieces Amount {get_int_value(multiworld, player, "boss_key_pieces_amount")}")
+            f" Swapping Boss Key Pieces {get_int_value(multiworld, player, "boss_key_pieces")} and Boss Key Pieces Amount {get_int_value(multiworld, player, "boss_key_pieces_amount")} for player {player} ({world.player_name}")
         temp = get_int_value(multiworld, player, "boss_key_pieces_amount")
         world.options.boss_key_pieces_amount.value = get_int_value(multiworld, player, "boss_key_pieces")
         world.options.boss_key_pieces.value = temp
