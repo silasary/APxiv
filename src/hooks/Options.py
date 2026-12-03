@@ -37,8 +37,6 @@ class XivLocalItems(LocalItems):
     default = frozenset(["Memory of a Distant World"])
 
 class XivSettings(Group):
-    #Rewrite this
-    
     """host.yaml settings for advanced options."""
 
     class AllowBigFish(Bool):
