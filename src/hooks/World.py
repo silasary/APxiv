@@ -141,7 +141,7 @@ def before_generate_early(world: World, multiworld: MultiWorld, player: int) -> 
     #  Restrictive starts solvable with fates
     if (
         not has_dungeons
-        and (goal or not has_fish)
+         and (goal or not has_fish)
         and not has_fatesanity
         and not has_potd
         and get_int_value(multiworld, player, 'fates_per_zone') < 3
@@ -474,10 +474,10 @@ def before_create_items_filler(
 
         reduced_item_pool.append(item)
 
-    if is_fishing_enabled(multiworld, player) and seen_levels["5 FSH Levels"] == 0:
+    if is_fishing_enabled(multiworld, player) and not "5 FSH Levels" in seen_levels:
         fish_count = 0
         while fish_count < level_cap:
-            multiworld.push_precollected("5 FSH Levels")
+            multiworld.push_precollected(world.create_item("5 FSH Levels"))
             fish_count += 5
 
     return reduced_item_pool
