@@ -480,6 +480,9 @@ def before_create_items_filler(
         while fish_count < level_cap:
             multiworld.push_precollected(world.create_item("5 FSH Levels"))
             fish_count += 5
+        logging.info(f"Not enough locations to generate FSH levels for player {player} ({world.player_name}."
+                     f" Adding {fish_count} sets of 5 FSH Levels to starting inventory"
+        )
 
     return reduced_item_pool
 
