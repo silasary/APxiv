@@ -1249,12 +1249,30 @@ def scrape_duties() -> None:
 
 def build_trophy_data() -> None:
     from common import BOSS_GOAL_DATA
+    items = load_data_file('items.json')
     trophies: list[dict] = load_data_file('items.trophies.json')
     trophy_names = {t['name'] for t in trophies}
+    item_names = {i['name'] for i in items}
     for goal in BOSS_GOAL_DATA.values():
         if goal.trophy_name is not None and goal.trophy_name not in trophy_names:
             trophies.append({"name": goal.trophy_name})
+        if goal.key_name not in item_names:
+            items.append({
+                "name": goal.key_name,
+                "category": ["Boss Key"],
+                "progression": True,
+                "count": 0,
+                })
+        piece_name = f"{goal.key_name} Piece"
+        if piece_name not in item_names:
+            items.append({
+                "name": piece_name,
+                "category": ["Boss Key"],
+                "progression": True,
+                "count": 0,
+                })
     save_data_file('items.trophies.json', trophies)
+    save_data_file('items.json', items)
 
 
 if __name__ == "__main__":
