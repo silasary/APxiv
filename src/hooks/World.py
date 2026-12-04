@@ -108,7 +108,8 @@ def before_generate_early(world: World, multiworld: MultiWorld, player: int) -> 
         logging.warning(f"{slot_name}: You can't exclude all non-limited combat jobs, ignoring excluded_jobs.")
         world.options.exclude_jobs.value = []
 
-    goal = victory_names[get_option_value(multiworld, player, 'goal')]  # type: ignore
+    goal_value = get_option_value(multiworld, player, 'goal')
+    goal = victory_names[goal_value]  # type: ignore
     goal_location = next(loc for loc in location_table if loc.get('victory') and loc['name'] == goal)
     level_cap = get_int_value(multiworld, player, 'level_cap')
     goal_level = goal_location.get('level', 0)
@@ -133,7 +134,7 @@ def before_generate_early(world: World, multiworld: MultiWorld, player: int) -> 
     has_hunts = bool(get_option_value(multiworld, player, 'huntsanity'))
     has_potd = is_option_enabled(multiworld, player, 'include_potd') and has_duties
 
-    if not has_fates and not has_duties and not has_fish and not has_hunts and not has_potd and not goal:
+    if not has_fates and not has_duties and not has_fish and not has_hunts and not has_potd and not goal_value:
         # We're going for a walk, we don't need to worry about restrictive start adjustments
         return
         
@@ -141,7 +142,7 @@ def before_generate_early(world: World, multiworld: MultiWorld, player: int) -> 
     #  Restrictive starts solvable with fates
     if (
         not has_dungeons
-        and (goal or not has_fish)
+        and (goal_value or not has_fish)
         and not has_fatesanity
         and not has_potd
         and get_int_value(multiworld, player, 'fates_per_zone') < 3
