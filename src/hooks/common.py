@@ -63,6 +63,7 @@ goals = [
     GoalData(name="Defeat Zeromus",              location_name="The Abyssal Fracture"),
     GoalData(name="Defeat Sphene",               location_name="The Interphos"),
     GoalData(name="Defeat Necron",               location_name="The Ageless Necropolis"),
+    GoalData(name="Defeat Bockman",              location_name="Under the Armor"),
 ]
 
 BOSS_GOAL_DATA: dict[str, GoalData] = {goal.name: goal for goal in goals}
