@@ -23,7 +23,7 @@ from ..Helpers import get_option_value, is_option_enabled
 # Object classes from Manual -- extending AP core -- representing items and locations that are used in generation
 from ..Items import ManualItem, item_name_to_item
 from ..Locations import victory_names, location_name_to_location
-from .Data import UNREASONABLE_FATES, categorizedLocationNames, bait_to_fish, FILLER_NAMES, FILLER_WEIGHTS
+from .Data import UNREASONABLE_FATES, categorizedLocationNames, bait_to_fish, fish_list, FILLER_NAMES, FILLER_WEIGHTS
 from .Helpers import get_int_value, is_fishing_enabled, get_excluded_jobs, get_set_value
 from .Options import LevelCap
 from .common import BOSS_GOAL_DATA, CASTER, DOH, HEALERS, MELEE, RANGED, TANKS
@@ -199,11 +199,7 @@ def before_create_regions(world: World, multiworld: MultiWorld, player: int):
             world.skipped_duties.update(["Castrum Meridianum", "The Praetorium", "The Porta Decumana"])
         
         if is_option_enabled(multiworld, player, 'fishsanity'):
-            included_fish = []
-            all_location_names = {l.name for l in world.get_locations()}
-            for bait, fish in bait_to_fish.items():
-                if fish & all_location_names:
-                    included_fish += fish
+            included_fish = [fish for fish in fish_list if location_name_to_location[fish].get('level', None) <= get_option_value(multiworld, player, "level_cap")] #change to dol level cap once merged
             count = (len(included_fish) * get_option_value(multiworld, player, "fish_percentage")) // 100
             used_fish = world.random.sample(included_fish, count)
             for fish in included_fish:
