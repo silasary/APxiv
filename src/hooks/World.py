@@ -204,7 +204,7 @@ def before_create_regions(world: World, multiworld: MultiWorld, player: int):
             for bait, fish in bait_to_fish.items():
                 if fish & all_location_names:
                     included_fish += fish
-            count = (len(included_fish) * get_option_value(multiworld, player, "")) // 100
+            count = (len(included_fish) * get_option_value(multiworld, player, "fish_percentage")) // 100
             used_fish = world.random.sample(included_fish, count)
             for fish in included_fish:
                 if fish not in used_fish:
