@@ -199,7 +199,7 @@ def before_create_regions(world: World, multiworld: MultiWorld, player: int):
             world.skipped_duties.update(["Castrum Meridianum", "The Praetorium", "The Porta Decumana"])
         
         if is_option_enabled(multiworld, player, 'fishsanity'):
-            used_fish = []
+            included_fish = []
             all_location_names = {l.name for l in world.get_locations()}
             for bait, fish in bait_to_fish.items():
                 if fish & all_location_names:
