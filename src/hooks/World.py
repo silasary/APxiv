@@ -200,9 +200,18 @@ def before_create_regions(world: World, multiworld: MultiWorld, player: int):
         
         if is_option_enabled(multiworld, player, 'fishsanity'):
             included_fish = [fish for fish in fish_list if location_name_to_location[fish].get('level', None) <= get_option_value(multiworld, player, "level_cap")] #change to dol level cap once merged
-            count = (len(included_fish) * get_option_value(multiworld, player, "fish_percentage")) // 100
-            used_fish = world.random.sample(included_fish, count)
+            reduced_fish = []
+            fishsanity_value = get_int_value(multiworld, player, "fishsanity")
             for fish in included_fish:
+                if "Timed Fish" in location_name_to_location[fish].get('category') and fishsanity_value > 1:
+                    continue
+                elif "Big Fishing" in location_name_to_location[fish].get('category') and fishsanity_value > 2:
+                    continue
+                else:
+                    reduced_fish.append(fish)
+            count = (len(reduced_fish) * get_option_value(multiworld, player, "fish_percentage")) // 100
+            used_fish = world.random.sample(reduced_fish, count)
+            for fish in reduced_fish:
                 if fish not in used_fish:
                     world.skipped_duties.add(fish)
 
