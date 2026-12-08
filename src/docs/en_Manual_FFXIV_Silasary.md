@@ -15,14 +15,8 @@ Your locations (checks) are to complete various tasks and duties within the game
 
 Your items are increases to a soft level cap, access to new zones, and permission to use specific baits and lures (if fishsanity is enabled)
 
-## What is the goal of a Manual game when randomized?
-The goal is to achieve a "Victory" condition, which is available in the location list in the client. What that Victory condition is... is up to you! It can be beating the game, beating a subset of the game, checking all locations, race to get to an important objective, etc.
+## What is the goal?
+FFXIV currently supports a handful of different goals:
+* McGuffin Hunt:  A bunch of "Memories of a Distant World" have been scattered around your seed.  Your job is to find them.  Inspired by the Shadowbringers relic grind, this will get you doing a lot of random content to goal.
+* Boss bounties:  Find and defeat a specific boss.
 
-## Which items can be in another player's world?
-All of the items that you specify in your item list can be in another player's world.
-
-## What if I have items, unlocks, or locations that I'd like to not have randomized?
-It's all manual. Just exclude them from either the item or location list.
-
-## How do I install the mod for a Manual game?
-You don't. There is no mod. The tasks of marking locations as checked and limiting your items used based on items received is all performed by you (the player) while using the Manual client and its accompanying tracker.
