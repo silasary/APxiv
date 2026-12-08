@@ -197,6 +197,18 @@ def before_create_regions(world: World, multiworld: MultiWorld, player: int):
 
         if not is_option_enabled(multiworld, player, "allow_main_scenario_duties"):
             world.skipped_duties.update(["Castrum Meridianum", "The Praetorium", "The Porta Decumana"])
+        
+        if is_option_enabled(multiworld, player, 'fishsanity'):
+            used_fish = []
+            all_location_names = {l.name for l in world.get_locations()}
+            for bait, fish in bait_to_fish.items():
+                if fish & all_location_names:
+                    included_fish += fish
+            count = (len(included_fish) * get_option_value(multiworld, player, "")) // 100
+            used_fish = world.random.sample(included_fish, count)
+            for fish in included_fish:
+                if fish not in used_fish:
+                    world.skipped_duties.add(fish)
 
     tanks = TANKS.copy()
     healers = HEALERS.copy()
