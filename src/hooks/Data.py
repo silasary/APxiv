@@ -481,6 +481,7 @@ def generate_fish_list() -> list[LocationDict]:
 
         loc: LocationDict = {
             "name": name,
+            "duty_name": name,
             "category": ['Fish', "fishsanity"] + list(zones.keys()) + (["Big Fishing"] if data.get('bigfish') else []) + (["Timed Fish"] if data.get('timed') else []),
             "region": region,
             "requires": requires,
