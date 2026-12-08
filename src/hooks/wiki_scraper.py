@@ -156,6 +156,11 @@ def datamining_csv(filename: str, key = "#") -> dict[str, dict[str, str]]:
         data[line[key]] = line
     return data
 
+def bool_from_str(value: str | bool) -> bool:
+    if isinstance(value, bool):
+        return value
+    return value.lower() == 'true'
+
 def load_data_file(filename: str) -> Any:
     if filename.endswith('.json'):
         return load_data_json(filename)
@@ -1111,12 +1116,42 @@ def scrape_territory_types() -> None:
 
     save_data_file('regions.json', regions, indent=4)
 
+def apply_classjob_categories(levels: dict[str, Any], classjob: dict[str, Any]) -> None:
+    categories = datamining_csv('ClassJobCategory', key="Name")
+    tank = bool_from_str(categories['Tank (excluding limited jobs)'].get(levels['abbreviation'], False))
+    healer = bool_from_str(categories['Healer (excluding limited jobs)'].get(levels['abbreviation'], False))
+    melee_dps = bool_from_str(categories['Melee DPS (excluding limited jobs)'].get(levels['abbreviation'], False))
+    physical_ranged_dps = bool_from_str(categories['Physical Ranged DPS (excluding limited jobs)'].get(levels['abbreviation'], False))
+    magical_ranged_dps = bool_from_str(categories['Magical Ranged DPS (excluding limited jobs)'].get(levels['abbreviation'], False))
+    doh = bool_from_str(categories['Disciple of the Hand'].get(levels['abbreviation'], False))
+    dol = bool_from_str(categories['Disciple of the Land'].get(levels['abbreviation'], False))
+    dowom = bool_from_str(categories["Any Disciple of War or Magic (excluding limited jobs)"].get(levels['abbreviation'], False))
+    limited = bool_from_str(classjob.get("IsLimitedJob", False))
+
+    if tank:
+        levels['Tank'] = tank
+    if healer:
+        levels['Healer'] = healer
+    if melee_dps:
+        levels['Melee'] = melee_dps
+    if physical_ranged_dps:
+        levels['PhysRanged'] = physical_ranged_dps
+    if magical_ranged_dps:
+        levels['Caster'] = magical_ranged_dps
+    if doh:
+        levels["DoH"] = doh
+    if dol:
+        levels["DoL"] = dol
+    if dowom:
+        levels["DoWoM"] = dowom
+    if limited:
+        levels["LimitedJob"] = limited
+
 def scrape_classjobs() -> None:
     classjobs = datamining_csv('ClassJob')
     items_levels = load_data_file('items.levels.json')
     existing_names = {item['name'] for item in items_levels}
-    for item in items_levels:
-        item['abbreviation'] = item['name'].split(' ')[1]
+
     next_id = max(item['id'] for item in items_levels) + 1
     for classjob in classjobs.values():
         if not classjob['Abbreviation'] or classjob['Abbreviation'] in CLASSES:
@@ -1125,11 +1160,13 @@ def scrape_classjobs() -> None:
             name = f'{n} {classjob["Abbreviation"]} Levels'
             if name in existing_names:
                 continue
-            items_levels.append({
+            item = {
                 'name': name,
                 'id': next_id,
                 'abbreviation': classjob['Abbreviation'],
-            })
+            }
+            apply_classjob_categories(item, classjob)
+            items_levels.append(item)
             next_id += 1
     items_levels.sort(key=lambda x: x['id'])
     save_data_file('items.levels.json', items_levels, indent=4)
