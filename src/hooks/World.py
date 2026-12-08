@@ -203,8 +203,9 @@ def before_create_regions(world: World, multiworld: MultiWorld, player: int):
             pagos_nms = [n for n in nm_list if "Pagos" in n['region']]
             pyros_nms = [n for n in nm_list if "Pyros" in n['region']]
             hydatos_nms = [n for n in nm_list if "Hydatos" in n['region']]
-            if "The Baldesion Arsenal: Expedition Support" in hydatos_nms: #hard coded BA exclusion for now.
-                hydatos_nms.remove("The Baldesion Arsenal: Expedition Support")
+            for nms in hydatos_nms:
+                if "The Baldesion Arsenal: Expedition Support (FATE)" in nms['duty_name']: #hard coded BA exclusion for now.
+                    hydatos_nms.remove(nms)
             used_nms = world.random.sample(anemos_nms, min(len(anemos_nms), get_int_value(multiworld, player, "nms_per_zone")))
             used_nms += world.random.sample(pagos_nms, min(len(pagos_nms), get_int_value(multiworld, player, "nms_per_zone")))
             used_nms += world.random.sample(pyros_nms, min(len(pyros_nms), get_int_value(multiworld, player, "nms_per_zone")))
