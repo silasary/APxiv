@@ -1,3 +1,4 @@
+import collections
 import logging
 import os
 from typing import Callable, Optional, ClassVar, Counter, Any
@@ -11,7 +12,7 @@ from .Data import item_table, location_table, event_table, category_table
 from .Game import game_name, filler_item_name, starting_items, unused_goals_are_locations
 from .Meta import world_description, world_webworld
 from .Locations import location_id_to_name, location_name_to_id, location_name_to_location, location_name_groups, victory_names, event_name_to_event, event_name_groups
-from .Items import item_id_to_name, item_name_to_id, item_name_to_item, item_name_groups
+from .Items import item_id_to_name, item_name_to_id, item_name_to_item, item_name_groups, item_to_progressive_lookup, progressive_item_chains
 from .DataValidation import runGenerationDataValidation, runPreFillDataValidation
 
 from .Regions import create_regions, create_events
@@ -25,6 +26,7 @@ from BaseClasses import CollectionState, Entrance, ItemClassification, Item, Loc
 from Options import PerGameCommonOptions
 from worlds.AutoWorld import World
 from .hooks.Helpers import is_fishsanity_only
+from .progressive_mixin import ProgressiveItemsMixin
 
 from .hooks.World import \
     hook_get_filler_item_name, before_create_regions, after_create_regions, \
@@ -57,7 +59,7 @@ def hide_manual_world():
         return flask.current_app is not None
     return False
 
-class ManualWorld(World):
+class ManualWorld(ProgressiveItemsMixin, World):
     __doc__ = world_description
     game: ClassVar[str] = game_name
     web = world_webworld
@@ -99,6 +101,9 @@ class ManualWorld(World):
         else:
             item_and_event_name_groups[name] = category
 
+    want_progressives: dict[str, bool] = collections.defaultdict(lambda: False)
+    progressive_chains: dict[str, list[str]] = progressive_item_chains
+
     # UT (the universal-est of trackers) can now generate without a YAML
     ut_can_gen_without_yaml = True
 
@@ -123,12 +128,16 @@ class ManualWorld(World):
 
     def generate_early(self) -> None:
         before_generate_early(self, self.multiworld, self.player)
+        self.want_progressives = collections.defaultdict(
+            lambda: self.options.progressive.want_progressives(self.random))  # type: ignore
         if hasattr(self.multiworld, "re_gen_passthrough"):
             slot_data = self.multiworld.re_gen_passthrough.get(self.game, {})
             if slot_data:
                 for key, value in slot_data.items():
                     if hasattr(self.options, key):
                         getattr(self.options, key).value = value
+                if slot_data.get("progressive_chains"):
+                    self.progressive_chains = slot_data["progressive_chains"]
 
     def create_regions(self):
         before_create_regions(self, self.multiworld, self.player)
@@ -183,7 +192,7 @@ class ManualWorld(World):
             if type(configs) is int:
                 total_created = configs
                 for _ in range(configs):
-                    new_item = self.create_item(name)
+                    new_item = self.create_item(name, swap_with_progressive=True)
                     pool.append(new_item)
             elif type(configs) is dict:
                 for cat, count in configs.items():
@@ -200,7 +209,7 @@ class ManualWorld(World):
                             raise Exception(f"Item override '{cat}' for {name} improperly defined\n\n{type(ex).__name__}:{ex}")
 
                     for _ in range(count):
-                        new_item = self.create_item(name, true_class)
+                        new_item = self.create_item(name, true_class, swap_with_progressive=True)
                         pool.append(new_item)
             else:
                 raise Exception(f"Item override for {name} improperly defined")
@@ -321,8 +330,11 @@ class ManualWorld(World):
         self.item_counts[self.player] = self.get_item_counts(pool=real_pool)
         self.item_counts_progression[self.player] = self.get_item_counts(pool=real_pool, only_progression=True)
 
-    def create_item(self, name: str, class_override: Optional['ItemClassification']=None) -> Item:
+    def create_item(self, name: str, class_override: Optional['ItemClassification']=None, swap_with_progressive: bool=False) -> Item:
         name = before_create_item(name, self, self.multiworld, self.player)
+
+        if swap_with_progressive and name in item_to_progressive_lookup:
+            name = item_to_progressive_lookup[name]
 
         item = self.item_name_to_item[name]
         classification: ItemClassification = ItemClassification.filler

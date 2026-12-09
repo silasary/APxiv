@@ -354,6 +354,14 @@ class DataValidation():
             raise ValidationError("At least one of your locations is missing the 'name' field.")
 
     @staticmethod
+    def checkForMissingProgressiveItemChains():
+        chains = [(item.get("name"), item.get("progressive_chain")) for item in DataValidation.item_table if item.get("progressive_chain")]
+        for name, chain in chains:
+            missing_items = [item_name for item_name in chain if item_name not in [i.get("name") for i in DataValidation.item_table]]
+            if missing_items:
+                raise ValidationError(f"Progressive item chain for '{name}' contains items that are missing from the item table: {', '.join(missing_items)}")
+
+    @staticmethod
     def checkForDuplicateLocationNames():
         names: Counter[str] = Counter()
         problems: list[str] = []
@@ -539,6 +547,10 @@ def runGenerationDataValidation(cls) -> None:
 
     # check for duplicate names in items, locations, and regions
     try: DataValidation.checkForDuplicateItemNames()
+    except ValidationError as e: validation_errors.append(e)
+
+    # check that all progressive item chains reference valid items in the item table
+    try: DataValidation.checkForMissingProgressiveItemChains()
     except ValidationError as e: validation_errors.append(e)
 
     try: DataValidation.checkForDuplicateLocationNames()

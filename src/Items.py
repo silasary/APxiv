@@ -11,6 +11,7 @@ item_id_to_name: dict[int, str] = {}
 item_name_to_item: dict[str, dict] = {}
 item_name_groups: dict[str, set[str]] = {}
 advancement_item_names: set[str] = set()
+progressive_item_chains: dict[str, list[str]] = {}
 lastItemId = -1
 
 count = starting_index
@@ -32,6 +33,11 @@ for key, val in enumerate(item_table):
         item_table[key]["category"] = [val["category"]]
     if item_table[key].get("name") == filler_item_name:
         filler_found = True
+
+    chain = val.get("progressive_chain")
+    if chain:
+        progressive_item_chains[item_table[key]["name"]] = chain
+        item_table[key]["count"] = 0
 
     count += 1
 
@@ -69,6 +75,10 @@ for item in item_table:
 item_id_to_name[None] = "__Victory__"
 item_name_to_id = {name: id for id, name in item_id_to_name.items()}
 
+item_to_progressive_lookup: dict[str, str] = {}
+for prog_item, chain in progressive_item_chains.items():
+    for i, item in enumerate(chain):
+        item_to_progressive_lookup[item] = prog_item
 
 ######################
 # Item classes

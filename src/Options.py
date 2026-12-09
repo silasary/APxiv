@@ -5,7 +5,7 @@ from .hooks.Options import before_options_defined, after_options_defined, before
 from .Data import category_table, game_table, option_table
 from .Helpers import convert_to_long_string, format_to_valid_identifier
 from .Locations import victory_names
-from .Items import item_table
+from .Items import item_table, progressive_item_chains
 from .Game import starting_items
 
 from dataclasses import make_dataclass
@@ -23,6 +23,17 @@ class GenerateRegionDiagram(Toggle):
 
 class ManualDeathLink(DeathLink):
     """When you die, everyone who enabled death link dies."""
+
+class Progressive(Choice):
+    """Merges together items groups of items into "Progressive Items", which always awards them in order."""
+    display_name = "Progressive Items"
+    option_off = 0
+    option_grouped_random = 1
+    option_on = 2
+    default = 2
+
+    def want_progressives(self, random):
+        return random.choice([True, False]) if self.value == self.option_grouped_random else bool(self.value)
 
 def createChoiceOptions(values: dict, aliases: dict) -> dict:
     values = {'option_' + i: v for i, v in values.items()}
@@ -87,6 +98,8 @@ if any(item.get('trap') for item in item_table):
 if game_table.get("death_link"):
     manual_options["death_link"] = ManualDeathLink
 
+if progressive_item_chains:
+    manual_options["progressive_items"] = Progressive
 
 ######################
 # Option.json options
