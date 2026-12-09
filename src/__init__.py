@@ -136,6 +136,8 @@ class ManualWorld(ProgressiveItemsMixin, World):
                 for key, value in slot_data.items():
                     if hasattr(self.options, key):
                         getattr(self.options, key).value = value
+                if slot_data.get("progressive_chains"):
+                    self.progressive_chains = slot_data["progressive_chains"]
 
     def create_regions(self):
         before_create_regions(self, self.multiworld, self.player)
