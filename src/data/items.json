@@ -637,5 +637,35 @@
         "category": ["Location"],
         "count": 1,
         "progression": true
+    },
+    {
+        "name": "Progressive La Noscea Access",
+        "category": ["Location"],
+        "progression": true,
+        "progressive_chain": ["Lower La Noscea Access", "Western La Noscea Access", "Eastern La Noscea Access", "Upper La Noscea Access", "Outer La Noscea Access"]
+    },
+    {
+        "name": "Progressive Thanalan Access",
+        "category": ["Location"],
+        "progression": true,
+        "progressive_chain": ["Western Thanalan Access", "Eastern Thanalan Access", "Southern Thanalan Access"]
+    },
+    {
+        "name": "Progressive Gyr Abania Access",
+        "category": ["Location"],
+        "progression": true,
+        "progressive_chain": ["East Shroud Access", "The Fringes Access", "The Peaks Access", "The Lochs Access", "Garlemald Access", "Mare Lamentorum Access"]
+    },
+    {
+        "name": "Progressive Othard Access",
+        "category": ["Location"],
+        "progression": true,
+        "progressive_chain": ["Kugane Access", "The Ruby Sea Access", "Yanxia Access", "The Azim Steppe Access", "Gangos Access", "Zadnor Access"]
+    },
+    {
+        "name": "Progressive Dravinia Access",
+        "category": ["Location"],
+        "progression": true,
+        "progressive_chain": ["Ishgard Access", "Coerthas Western Highlands Access", "The Dravanian Forelands Access", "The Sea of Clouds Access", "The Dravanian Hinterlands and Idyllshire Access"]
     }
 ]
