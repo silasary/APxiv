@@ -645,12 +645,6 @@
         "progressive_chain": ["Lower La Noscea Access", "Western La Noscea Access", "Eastern La Noscea Access", "Upper La Noscea Access", "Outer La Noscea Access"]
     },
     {
-        "name": "Progressive Thanalan Access",
-        "category": ["Location"],
-        "progression": true,
-        "progressive_chain": ["Western Thanalan Access", "Eastern Thanalan Access", "Southern Thanalan Access"]
-    },
-    {
         "name": "Progressive Gyr Abania Access",
         "category": ["Location"],
         "progression": true,
