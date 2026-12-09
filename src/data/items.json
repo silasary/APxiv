@@ -667,5 +667,17 @@
         "category": ["Location"],
         "progression": true,
         "progressive_chain": ["Ishgard Access", "Coerthas Western Highlands Access", "The Dravanian Forelands Access", "The Sea of Clouds Access", "The Dravanian Hinterlands and Idyllshire Access"]
+    },
+    {
+        "name": "Progressive Sharlayan Access",
+        "category": ["Location"],
+        "progression": true,
+        "progressive_chain": ["Old Sharlayan Access", "Labyrinthos Access", "Ultima Thule Access"]
+    },
+    {
+        "name": "Progressive Norvrandt Access",
+        "category": ["Location"],
+        "progression": true,
+        "progressive_chain": ["Northern Thanalan Access", "Mor Dhona Access", "The Crystarium Access", "Lakeland Access", "Amh Araeng Access", "Elpis Access"]
     }
 ]
