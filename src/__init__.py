@@ -39,29 +39,10 @@ from .hooks.World import \
 if Utils.version_tuple >= (0, 6, 7):
     from rule_builder.rules import Rule
 
-def hide_manual_world():
-    """
-    There are several tests that currently fail when an apworld contains multiple worlds.
-    This is very silly, but it's easier just to mark the world as hidden while they're looking.
-    """
-    import sys
-    if "pytest" in sys.modules:
-        # Tests do not like multiworld apworlds.
-        return True
-    if "Build APWorlds" in sys.argv:
-        # Build APWorlds button also fails hard with multiples.
-        return True
-    if "flask" in sys.modules:
-        # Manuals look ugly on the webhost.  Just show the one with the real name.
-        import flask
-        return flask.current_app is not None
-    return False
-
 class ManualWorld(World):
     __doc__ = world_description
     game: ClassVar[str] = game_name
     web = world_webworld
-    hidden = hide_manual_world()
 
     options_dataclass = manual_options_data
     data_version = 2
@@ -678,22 +659,3 @@ def add_client_to_launcher() -> None:
         components.append(Component("Manual Discord Server", "ManualDiscord", func=lambda: webbrowser.open("https://discord.gg/hm4rQnTzQ5"), icon="discord", component_type=Type.ADJUSTER))
 
 add_client_to_launcher()
-
-# class NonManualWorld(ManualWorld):
-#     game = "Final Fantasy XIV"
-#     options_dataclass = manual_options_data
-
-#     hidden = False
-
-#     item_id_to_name = item_id_to_name
-#     item_name_to_id = item_name_to_id
-#     item_name_to_item = item_name_to_item
-#     item_name_groups = item_name_groups
-
-#     item_counts = {}
-#     start_inventory = {}
-
-#     location_id_to_name = location_id_to_name
-#     location_name_to_id = location_name_to_id
-#     location_name_to_location = location_name_to_location
-#     location_name_groups = location_name_groups
