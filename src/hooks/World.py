@@ -163,6 +163,15 @@ def before_generate_early(world: World, multiworld: MultiWorld, player: int) -> 
     ):
         world.options.deep_dungeon_sanity.value = True
 
+    #   Host.yaml settings check
+    if (
+        get_int_value(multiworld, player, 'fishsanity') == 3
+        and not getattr(multiworld.worlds[player].settings, "allow_big_fish", True)
+    ):
+        world.options.fishsanity.value = 2
+        logging.warning(f"Allow Big Fish is disabled in host.yaml."
+                       f" Setting Fishsanity to '{world.options.fishsanity}' for player {player} ({world.player_name}")
+
 
 
 # Called before regions and locations are created. Not clear why you'd want this, but it's here. Victory location is included, but Victory event is not placed yet.

@@ -25,6 +25,7 @@ from BaseClasses import CollectionState, Entrance, ItemClassification, Item, Loc
 from Options import PerGameCommonOptions
 from worlds.AutoWorld import World
 from .hooks.Helpers import is_fishsanity_only
+from .hooks.Options import XivSettings
 
 from .hooks.World import \
     hook_get_filler_item_name, before_create_regions, after_create_regions, \
@@ -45,6 +46,7 @@ class ManualWorld(World):
     web = world_webworld
 
     options_dataclass = manual_options_data
+    settings: ClassVar[XivSettings]
     data_version = 2
     required_client_version = (0, 3, 4)
 
