@@ -285,6 +285,16 @@ class UltimateCount(Range):
     range_end = 10
     visibility = Visibility.none
 
+
+class GuildhestCount(Range):
+    """
+    Number of Guildhests to include in the location pool
+    """
+    display_name = "Guildhest Count"
+    default = 14
+    range_start = 0
+    range_end = 14
+
 class McGuffinsNeeded(Range):
     """
     Percentage of Distant Memories needed to win the game.
@@ -517,6 +527,7 @@ def before_options_defined(options: dict) -> dict:
     options["savage_raid_count"] = SavageRaidCount
     options["endgame_raid_count"] = EndgameRaidCount
     options["ultimate_count"] = UltimateCount
+    options["guildhest_count"] = GuildhestCount
 
     # Fates
     options["fates_per_zone"] = FatesPerZone
@@ -579,7 +590,7 @@ def before_option_groups_created(groups: dict[str, list[type[Option]]]) -> dict[
     groups["Duty Finder"] = [DutyDifficulty, IncludePvP, IncludeCrystalineConflict, IncludeFrontline, IncludeGuildhests,
                              ExtraDungeonChecks, AllowMainScenario,
                              DungeonCount, VariantDungeonCount, TrialCount, ExtremeTrialCount, EndgameTrialCount,
-                             NormalRaidCount, SavageRaidCount,EndgameRaidCount, AllianceRaidCount, UltimateCount]
+                             NormalRaidCount, SavageRaidCount,EndgameRaidCount, AllianceRaidCount, UltimateCount, GuildhestCount]
     return groups
 
 def after_option_groups_created(groups: list[OptionGroup]) -> list[OptionGroup]:

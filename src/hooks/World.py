@@ -65,7 +65,7 @@ def get_duty_count(duty_type: str, expansion: str, duty_diff: int, multiworld: M
     if duty_type == "Ultimate":
         return get_int_value(multiworld, player, "ultimate_count")
     if duty_type == "Guildhest":
-        return None
+        return get_int_value(multiworld, player, "guildhest_count")
     if duty_type == "PvP":
         return None
     if duty_type == "Deep Dungeon":
