@@ -479,6 +479,8 @@ def generate_fish_list() -> list[LocationDict]:
                         requires += f" and |{bait_intuition}|"
         for bait in chain.from_iterable(zones.values()):
              bait_to_fish.setdefault(bait, set()).add(name)
+        for bait in chain.from_iterable(intuition.values()):
+             bait_to_fish.setdefault(bait, set()).add(name)
         fish_list.append(name)
 
         loc: LocationDict = {
