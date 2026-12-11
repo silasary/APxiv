@@ -5,10 +5,10 @@ namespace ArchipelagoXIV.Rando
     internal static partial class Regexes
     {
 
-        [GeneratedRegex(@"([A-Za-z ':]+): FATE #(\d+)")]
+        [GeneratedRegex(@"([A-Za-z ,':]+): FATE #(\d+)")]
         private static partial Regex FateRegex();
 
-        [GeneratedRegex(@"\|(?<ItemName>[\w '\-:]+?)(:\s*(?<Quantity>\d+))?\|")]
+        [GeneratedRegex(@"\|(?<ItemName>[\w '\-:,]+?)(:\s*(?<Quantity>\d+))?\|")]
         private static partial Regex ItemRegex();
 
         [GeneratedRegex(@"^Masked Carnivale #(\d+)$")]
