@@ -380,6 +380,17 @@ class Fishsanity(Choice):
     option_big_fish = 3
     default = 0
 
+class FishPercentage(Range):
+    """
+    Percentage of fish to include in the location pool.
+
+    Does nothing if Fishsanity is disabled.
+    """
+    display_name = "Fish Percentage"
+    default = 100
+    range_start = 0
+    range_end = 100
+
 class FishsanityDisableStartingBait(Toggle):
     """
     If Fishsanity is the only option enabled for locations, you will start with a random bait to not be immediately BK'd.
@@ -529,6 +540,7 @@ def before_options_defined(options: dict) -> dict:
 
     # Fish
     options["fishsanity"] = Fishsanity
+    options["fish_percentage"] = FishPercentage
     options["fishsanity_disable_starting_bait"] = FishsanityDisableStartingBait
 
     # Jobs
@@ -571,7 +583,7 @@ def after_options_defined(options: type[PerGameCommonOptions]) -> None:
 def before_option_groups_created(groups: dict[str, list[type[Option]]]) -> dict[str, list[type[Option]]]:
     groups["Character Settings"] = [LevelCap, ForceJob, ExcludeJob]
     groups["Fates"] = [Fatesanity, FatesPerZone, UnreasonableFates, Fetesanity]
-    groups["Fishsanity"] = [Fishsanity, FishsanityDisableStartingBait, OceanFishing]
+    groups["Fishsanity"] = [Fishsanity, FishPercentage, FishsanityDisableStartingBait, OceanFishing]
     groups["Huntsanity"] = [Huntsanity]
     groups["Field Operations"] = [IncludeBozja, IncludeOccultCrescent, FieldOperationCriticalEncounterCount, IncludeDuels]
     groups["Deep Dungeon"] = [DeepDungeonSanity, IncludePotD, IncludeHoH, IncludeEO, IncludePT,
