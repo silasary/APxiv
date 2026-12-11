@@ -354,9 +354,18 @@ class ExcludeJob(JobSet):
 
 class LevelCap(Range):
     """
-    Maximum level of the player.
+    Maximum combat level of the player.
     """
     display_name = "Level Cap"
+    default = LEVEL_CAP
+    range_start = 30
+    range_end = LEVEL_CAP
+
+class DoLLevelCap(Range):
+    """
+    Maximum gathering level of the player.
+    """
+    display_name = "DoL Level Cap"
     default = LEVEL_CAP
     range_start = 30
     range_end = LEVEL_CAP
@@ -535,6 +544,7 @@ def before_options_defined(options: dict) -> dict:
     options["force_jobs"] = ForceJob
     options["exclude_jobs"] = ExcludeJob
     options["level_cap"] = LevelCap
+    options["dol_level_cap"] = DoLLevelCap
 
     # Field Ops
     options["include_bozja"] = IncludeBozja
@@ -569,7 +579,7 @@ def after_options_defined(options: type[PerGameCommonOptions]) -> None:
 
 # Use this Hook if you want to add your Option to an Option group (existing or not)
 def before_option_groups_created(groups: dict[str, list[type[Option]]]) -> dict[str, list[type[Option]]]:
-    groups["Character Settings"] = [LevelCap, ForceJob, ExcludeJob]
+    groups["Character Settings"] = [LevelCap, DoLLevelCap, ForceJob, ExcludeJob]
     groups["Fates"] = [Fatesanity, FatesPerZone, UnreasonableFates, Fetesanity]
     groups["Fishsanity"] = [Fishsanity, FishsanityDisableStartingBait, OceanFishing]
     groups["Huntsanity"] = [Huntsanity]
