@@ -75,6 +75,9 @@ namespace ArchipelagoXIV.Rando.Locations
         {
             get
             {
+                if (region == null)
+                    return string.Empty;
+
                 var baitText = Data.BaitsToZone[region.Name].FirstOrDefault(b => apState.Items.Contains(b));
                 return $"{baitText} in {region.Name}";
             }
