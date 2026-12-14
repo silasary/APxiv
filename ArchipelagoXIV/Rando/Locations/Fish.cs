@@ -1,5 +1,6 @@
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace ArchipelagoXIV.Rando.Locations
@@ -9,8 +10,8 @@ namespace ArchipelagoXIV.Rando.Locations
         //public string Name;
         public int Id;
         public int Level;
+        public Dictionary<string, List<string>> BaitsToZone;
         public Region[] Regions;
-        public string[] Baits;
         public string[] Intuition;
     }
 
@@ -40,13 +41,11 @@ namespace ArchipelagoXIV.Rando.Locations
                     return Accessible = false;
                 if (!Logic.Level(Data.Level, "FSH")(apState, false))
                     return Accessible = false;
-                var region = Data.Regions.FirstOrDefault(r => RegionContainer.CanReach(apState, r));
+                var region = Data.Regions.FirstOrDefault(r => RegionContainer.CanReach(apState, r) && Data.BaitsToZone[r.Name].Any(b => apState.Items.Contains(b)));
                 if (region == null)
                     return Accessible = false;
                 else
                     this.region = region;
-                if (!Data.Baits.Any(b => apState.Items.Contains(b)))
-                    return Accessible = false;
                 if (!Data.Intuition.All(b => apState.Items.Contains(b)))
                     return Accessible = false;
                 return Accessible = true;
@@ -76,7 +75,10 @@ namespace ArchipelagoXIV.Rando.Locations
         {
             get
             {
-                var baitText = Data.Baits[0];
+                if (region == null)
+                    return string.Empty;
+
+                var baitText = Data.BaitsToZone[region.Name].FirstOrDefault(b => apState.Items.Contains(b));
                 return $"{baitText} in {region.Name}";
             }
         }
