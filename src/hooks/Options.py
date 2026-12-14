@@ -34,7 +34,6 @@ class XivLocalItems(LocalItems):
     """Forces these items to be in their native world."""
     default = frozenset(["Memory of a Distant World"])
 
-
 class OceanFishing(Toggle):
     """
     Ocean Fishing departs once every two real-world hours on a specified route.
@@ -382,7 +381,7 @@ class Fishsanity(Choice):
     Include individual fish in the location pool.
 
     Each tier of fish includes the previous tiers.  For example, if you select "timed fish", you will also get "normal fish".
-    Big fish includes things like the "Ruby Dragon" and "Python Discus", which can be unavailable for weeks at a time.
+    Big fish includes things like the "Ruby Dragon" and "Python Discus", which can be unavailable for weeks at a time. Note that if Allow Big Fish is disabled in host.yaml, it will default down to the Timed Fish option.
     """
     option_disabled = 0
     option_normal_fish = 1

@@ -140,7 +140,7 @@ def before_generate_early(world: World, multiworld: MultiWorld, player: int) -> 
     if not has_fates and not has_duties and not has_fish and not has_hunts and not has_potd and not goal_value:
         # We're going for a walk, we don't need to worry about restrictive start adjustments
         return
-        
+
 
     #  Restrictive starts solvable with fates
     if (
@@ -162,6 +162,17 @@ def before_generate_early(world: World, multiworld: MultiWorld, player: int) -> 
         and not is_option_enabled(multiworld, player, 'deep_dungeon_sanity')
     ):
         world.options.deep_dungeon_sanity.value = True
+
+    #   Host.yaml settings check
+    if multiworld.players > 1 and not getattr(multiworld, "generation_is_fake", False):
+        if (
+            get_int_value(multiworld, player, 'fishsanity') == 3
+            and not getattr(multiworld.worlds[player].settings, "allow_big_fish", True)
+        ):
+            world.options.fishsanity.value = 2
+            logging.warning(f"Allow Big Fish is disabled in host.yaml."
+                        f" Setting Fishsanity to '{world.options.fishsanity}' for player {player} ({world.player_name})")
+
 
 
 
@@ -482,7 +493,7 @@ def before_create_items_filler(
 
         reduced_item_pool.append(item)
 
-    
+
     return reduced_item_pool
 
     # Some other useful hook options:
