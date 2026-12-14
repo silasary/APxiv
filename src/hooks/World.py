@@ -23,7 +23,7 @@ from ..Helpers import get_option_value, is_option_enabled
 # Object classes from Manual -- extending AP core -- representing items and locations that are used in generation
 from ..Items import ManualItem, item_name_to_item
 from ..Locations import victory_names, location_name_to_location
-from .Data import UNREASONABLE_FATES, categorizedLocationNames, bait_to_fish, FILLER_NAMES, FILLER_WEIGHTS
+from .Data import ACHIEVEMENT_FATES, UNREASONABLE_FATES, categorizedLocationNames, bait_to_fish, FILLER_NAMES, FILLER_WEIGHTS
 from .Helpers import get_int_value, is_fishing_enabled, get_excluded_jobs, get_set_value
 from .Options import LevelCap
 from .common import BOSS_GOAL_DATA, CASTER, DOH, HEALERS, MELEE, RANGED, TANKS
@@ -65,7 +65,7 @@ def get_duty_count(duty_type: str, expansion: str, duty_diff: int, multiworld: M
     if duty_type == "Ultimate":
         return get_int_value(multiworld, player, "ultimate_count")
     if duty_type == "Guildhest":
-        return None
+        return get_int_value(multiworld, player, "guildhest_count")
     if duty_type == "PvP":
         return None
     if duty_type == "Deep Dungeon":
@@ -99,6 +99,9 @@ def before_generate_early(world: World, multiworld: MultiWorld, player: int) -> 
     This is the earliest hook called during generation, before anything else is done.
     Use it to check or modify incompatible options, or to set up variables for later use.
     """
+
+    if is_option_enabled(multiworld, player, "include_unreasonable_fates"):
+        world.options.fatesanity.value = 4
 
     force_jobs = get_set_value(multiworld, player, "force_jobs")
     excluded_jobs = get_excluded_jobs(multiworld, player)
@@ -137,7 +140,7 @@ def before_generate_early(world: World, multiworld: MultiWorld, player: int) -> 
     if not has_fates and not has_duties and not has_fish and not has_hunts and not has_potd and not goal_value:
         # We're going for a walk, we don't need to worry about restrictive start adjustments
         return
-        
+
 
     #  Restrictive starts solvable with fates
     if (
@@ -159,6 +162,17 @@ def before_generate_early(world: World, multiworld: MultiWorld, player: int) -> 
         and not is_option_enabled(multiworld, player, 'deep_dungeon_sanity')
     ):
         world.options.deep_dungeon_sanity.value = True
+
+    #   Host.yaml settings check
+    if multiworld.players > 1 and not getattr(multiworld, "generation_is_fake", False):
+        if (
+            get_int_value(multiworld, player, 'fishsanity') == 3
+            and not getattr(multiworld.worlds[player].settings, "allow_big_fish", True)
+        ):
+            world.options.fishsanity.value = 2
+            logging.warning(f"Allow Big Fish is disabled in host.yaml."
+                        f" Setting Fishsanity to '{world.options.fishsanity}' for player {player} ({world.player_name})")
+
 
 
 
@@ -197,6 +211,12 @@ def before_create_regions(world: World, multiworld: MultiWorld, player: int):
 
         if not is_option_enabled(multiworld, player, "allow_main_scenario_duties"):
             world.skipped_duties.update(["Castrum Meridianum", "The Praetorium", "The Porta Decumana"])
+
+        fatesanity = get_int_value(multiworld, player, "fatesanity")
+        if 0 < fatesanity < 3:
+            world.skipped_duties.update(UNREASONABLE_FATES)
+        if fatesanity in [1, 3] :
+            world.skipped_duties.update(ACHIEVEMENT_FATES)
 
     tanks = TANKS.copy()
     healers = HEALERS.copy()
@@ -242,8 +262,6 @@ def after_create_regions(world: World, multiworld: MultiWorld, player: int):
     locationNamesToRemove = []
     locationNamesToExclude = []
     empty_regions = []
-    if not is_option_enabled(multiworld, player, "include_unreasonable_fates"):
-        locationNamesToRemove.extend(UNREASONABLE_FATES)
 
     level_cap = get_option_value(multiworld, player, "level_cap") or LevelCap.range_end
 
