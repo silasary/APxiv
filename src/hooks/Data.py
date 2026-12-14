@@ -508,9 +508,8 @@ def generate_fish_list() -> list[LocationDict]:
                 for bait_intuition in intuition[region]:
                     if bait_intuition != zones[region][0]:
                         requires += f" and |{bait_intuition}|"
+                        bait_to_fish.setdefault(bait_intuition, set()).add(name)
         for bait in chain.from_iterable(zones.values()):
-             bait_to_fish.setdefault(bait, set()).add(name)
-        for bait in chain.from_iterable(intuition.values()):
              bait_to_fish.setdefault(bait, set()).add(name)
         fish_list.append(name)
 
