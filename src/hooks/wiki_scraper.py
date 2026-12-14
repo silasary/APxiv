@@ -657,15 +657,14 @@ def tribal_fish():
         data = requests.get(url.format(offset)).json()
         for page in data["query"]["results"]:
             name = list(page.keys())[0]
-            desc = page[name]['printouts']['Has game description'][0]
-            if '※Only for use' in desc:
-                if name in all_fish:
-                    all_fish[name]['tribal'] = True
+            game_desc = page[name]['printouts']['Has game description']
+            desc = game_desc[0] if game_desc else ""
+            if '※Only for use' in desc and name in all_fish:
+                all_fish[name]['tribal'] = True
                 # print(name)
-            if '※Not included' in desc:
-                if name in all_fish:
-                    all_fish[name]['tribal'] = True
-                    # print(name)
+            if '※Not included' in desc and name in all_fish:
+                all_fish[name]['tribal'] = True
+                # print(name)
         offset = data.get('query-continue-offset')
     with open(data_path('fish.json'), 'w', newline='') as h:
         json.dump(all_fish, h, indent=1)
