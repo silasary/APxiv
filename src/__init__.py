@@ -25,7 +25,7 @@ from BaseClasses import CollectionState, Entrance, ItemClassification, Item, Loc
 from Options import PerGameCommonOptions
 from worlds.AutoWorld import World
 from .hooks.Helpers import is_fishsanity_only
-from .hooks.Options import XivSettings
+from .hooks.settings import XivSettings
 
 from .hooks.World import \
     hook_get_filler_item_name, before_create_regions, after_create_regions, \
