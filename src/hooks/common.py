@@ -81,6 +81,8 @@ goals = [
     GoalData(name="Defeat Wicked Thunder",       location_name="AAC Light-heavyweight M4"),
     GoalData(name="Defeat Howling Blade",        location_name="AAC Cruiserweight M4"),
     GoalData(name="Defeat Lindwurm",             location_name="AAC Heavyweight M4"),
+    GoalData(name="Defeat Bockman",              location_name="Under the Armor"),
+    GoalData(name="Defeat Toxic Tamlyn",         location_name="More than a Feeler"),
 ]
 
 BOSS_GOAL_DATA: dict[str, GoalData] = {goal.name: goal for goal in goals}

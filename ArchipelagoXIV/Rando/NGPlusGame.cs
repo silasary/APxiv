@@ -148,6 +148,8 @@ namespace ArchipelagoXIV.Rando
             VictoryType.DefeatWickedThunder => "AAC Light-heavyweight M4",
             VictoryType.DefeatHowlingBlade => "AAC Cruiserweight M4",
             VictoryType.DefeatLindwurm => "AAC Heavyweight M4",
+            VictoryType.DefeatBockman => "Under the Armor",
+            VictoryType.DefeatToxicTamlyn => "More than a Feeler",
             _ => "",
         };
 
@@ -183,6 +185,8 @@ namespace ArchipelagoXIV.Rando
             27 => VictoryType.DefeatWickedThunder,
             28 => VictoryType.DefeatHowlingBlade,
             29 => VictoryType.DefeatLindwurm,
+            30 => VictoryType.DefeatBockman,
+            31 => VictoryType.DefeatToxicTamlyn,
             _ => VictoryType.Unknown,
         };
 
