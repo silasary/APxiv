@@ -1143,5 +1143,21 @@
         ],
         "progression": true,
         "count": 0
+    },
+    {
+        "name": "More than a Feeler Key",
+        "category": [
+            "Boss Key"
+        ],
+        "progression": true,
+        "count": 0
+    },
+    {
+        "name": "More than a Feeler Key Piece",
+        "category": [
+            "Boss Key"
+        ],
+        "progression": true,
+        "count": 0
     }
 ]
