@@ -338,7 +338,7 @@ def before_create_items_all(item_config: dict[str, int|dict], world: World, mult
         world._boss_key_pieces_amount = boss_key_pieces_amount
     else:
         world._boss_key_item = ""
-        world.boss_key_pieces_required = 0
+        world._boss_key_pieces = 0
         world._boss_key_pieces_amount = 0
 
     for name in world.culled_access_items:
