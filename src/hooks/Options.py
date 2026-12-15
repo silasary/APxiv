@@ -296,8 +296,8 @@ class BossKeyPiecesRequired(Range):
     Number of key pieces required to challenge the final boss (boss goal only).
 
     When set to 0, no key is required and the victory location is accessible on region and level alone.
-    When set to 1-10, that many key items are shuffled into the item pool
-    and must all be collected before the goal location is accessible.
+    When set to 1-10, that many key items must all be collected before the goal location is accessible.
+    If Boss Key Pieces Required is greater than Boss Key Pieces Amount, then the values will be flipped.
     Has no effect when the goal is set to McGuffin Hunt (Collect Memories).
     """
     display_name = "Boss Key Pieces Required"
@@ -310,9 +310,8 @@ class BossKeyPiecesAmount(Range):
     Number of key pieces total to be added to the item pool (boss goal only).
 
     When set to 0, no key is required and the victory location is accessible on region and level alone.
-    When set to 1-10, that many key items are shuffled into the item pool
-    and must all be collected before the goal location is accessible.
-    If Boss Key Pieces is greater than Boss Key Pieces Amount, then the values will be flipped.
+    When set to 1-10, that many key items are shuffled into the item pool.
+    If Boss Key Pieces Required is greater than Boss Key Pieces Amount, then the values will be flipped.
     Has no effect when the goal is set to McGuffin Hunt (Collect Memories).
     """
     display_name = "Boss Key Pieces Amount"
