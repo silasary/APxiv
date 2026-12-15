@@ -136,7 +136,7 @@ def before_generate_early(world: World, multiworld: MultiWorld, player: int) -> 
     has_fish = is_option_enabled(multiworld, player, 'fishsanity') and get_int_value(multiworld, player, 'fish_percentage') > 0
     has_hunts = bool(get_option_value(multiworld, player, 'huntsanity'))
     has_potd = is_option_enabled(multiworld, player, 'include_potd') and has_duties
-    has_ocean = is_option_enabled(multiworld, player, 'include_ocean_fishing')
+    has_fish_enabled = is_option_enabled(multiworld, player, 'include_ocean_fishing') or has_fish
 
     if not has_fates and not has_duties and not has_fish and not has_hunts and not has_potd and not goal_value and not has_ocean:
         # We're going for a walk, we don't need to worry about restrictive start adjustments
@@ -167,9 +167,9 @@ def before_generate_early(world: World, multiworld: MultiWorld, player: int) -> 
     #  Restrictive starts solvable with fishsanity percentage
     if (
         not has_duties
-        and (not has_fish or get_int_value(multiworld, player, 'fish_percentage') < 5)
         and not has_fates
-        and (has_ocean or get_int_value(multiworld, player, 'fish_percentage') < 5)
+        and has_fish_enabled
+        and (not has_fish or get_int_value(multiworld, player, 'fish_percentage') < 5)
     ):
         world.options.fishsanity.value = 1
         world.options.fish_percentage.value = 5
