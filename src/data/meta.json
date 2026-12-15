@@ -38,7 +38,8 @@
                     "fates_per_zone": 5,
                     "extra_dungeon_checks": 7,
                     "goal": "defeat shinryu",
-                    "boss_key_pieces": 3,
+                    "boss_key_pieces_required": 3,
+                    "boss_key_pieces_amount": 3,
                     "level_cap": 70
                 },
                 "Fishsanity Reasonable":{
