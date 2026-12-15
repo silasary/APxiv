@@ -172,7 +172,7 @@ def before_generate_early(world: World, multiworld: MultiWorld, player: int) -> 
         and (has_ocean or get_int_value(multiworld, player, 'fish_percentage') < 5)
     ):
         world.options.fishsanity.value = 1
-        world.options.fishsanity.value = 5
+        world.options.fish_percentage.value = 5
     
 
 
