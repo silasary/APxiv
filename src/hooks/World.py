@@ -357,7 +357,7 @@ def before_create_items_all(item_config: dict[str, int|dict], world: World, mult
             item_config[bait] = 0
 
     if is_fishing_enabled(multiworld, player) and "Versatile Lure" not in item_config:
-        item_config["Versatile Lure"] = {ItemClassification.filler: 1}
+        item_config["Versatile Lure"] = {ItemClassification.useful: 1}
 
     item_count = sum(item_config.values())
     location_count = len(world.get_locations())
