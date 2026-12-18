@@ -202,6 +202,7 @@ def before_create_regions(world: World, multiworld: MultiWorld, player: int):
             world.skipped_duties.update(["Castrum Meridianum", "The Praetorium", "The Porta Decumana"])
         
         if is_option_enabled(multiworld, player, "nmsanity") and is_option_enabled(multiworld, player, "include_eureka"):
+            nms_per_zone = get_int_value(multiworld, player, "nms_per_zone")
             anemos_nms = [n for n in nm_list if "Anemos" in n['region']]
             pagos_nms = [n for n in nm_list if "Pagos" in n['region']]
             pyros_nms = [n for n in nm_list if "Pyros" in n['region']]
@@ -209,10 +210,10 @@ def before_create_regions(world: World, multiworld: MultiWorld, player: int):
             for nms in hydatos_nms.copy():
                 if "The Baldesion Arsenal: Expedition Support (FATE)" in nms['duty_name']: #hard coded BA exclusion for now.
                     hydatos_nms.remove(nms)
-            used_nms = world.random.sample(anemos_nms, min(len(anemos_nms), get_int_value(multiworld, player, "nms_per_zone")))
-            used_nms += world.random.sample(pagos_nms, min(len(pagos_nms), get_int_value(multiworld, player, "nms_per_zone")))
-            used_nms += world.random.sample(pyros_nms, min(len(pyros_nms), get_int_value(multiworld, player, "nms_per_zone")))
-            used_nms += world.random.sample(hydatos_nms, min(len(hydatos_nms), get_int_value(multiworld, player, "nms_per_zone")))
+            used_nms = world.random.sample(anemos_nms, min(len(anemos_nms), nms_per_zone))
+            used_nms += world.random.sample(pagos_nms, min(len(pagos_nms), nms_per_zone))
+            used_nms += world.random.sample(pyros_nms, min(len(pyros_nms), nms_per_zone))
+            used_nms += world.random.sample(hydatos_nms, min(len(hydatos_nms), nms_per_zone))
             for nms in nm_list:
                 if nms not in used_nms:
                     world.skipped_duties.add(nms["duty_name"])
