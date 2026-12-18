@@ -227,7 +227,7 @@ def before_create_regions(world: World, multiworld: MultiWorld, player: int):
             world.skipped_duties.update(["Castrum Meridianum", "The Praetorium", "The Porta Decumana"])
         
         if is_option_enabled(multiworld, player, 'fishsanity'):
-            for expac, fishes in expac_to_fish:
+            for expac, fishes in expac_to_fish.items():
                 included_fish = [fish for fish in fishes if location_name_to_location[fish].get('level', None) <= get_option_value(multiworld, player, "level_cap")] #change to dol level cap once merged
                 reduced_fish = []
                 fishsanity_value = get_int_value(multiworld, player, "fishsanity")
