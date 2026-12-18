@@ -225,6 +225,7 @@ fate_zones = {
 }
 
 fish_list = []
+expac_to_fish: dict[str, set[str]] = {}
 bait_to_fish: dict[str, set[str]] = {}
 
 expansion_regex = re.compile(r"^(.*?) \(([^\)]+)\)$")
@@ -511,6 +512,7 @@ def generate_fish_list() -> list[LocationDict]:
                         bait_to_fish.setdefault(bait_intuition, set()).add(name)
         for bait in chain.from_iterable(zones.values()):
              bait_to_fish.setdefault(bait, set()).add(name)
+        expac_to_fish.setdefault(data['expansion'], set()).add(name)
         fish_list.append(name)
 
         loc: LocationDict = {
