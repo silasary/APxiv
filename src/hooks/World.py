@@ -610,7 +610,7 @@ def before_fill_slot_data(slot_data: dict, world: World, multiworld: MultiWorld,
 # This is called after slot data is set and provides the slot data at the time, in case you want to check and modify it after Manual is done with it
 def after_fill_slot_data(slot_data: dict, world: World, multiworld: MultiWorld, player: int) -> dict:
     slot_data["mcguffins_needed"] = world.mcguffins_needed
-    slot_data["boss_key_pieces"] = getattr(world, "_boss_key_pieces_required", 0)
+    slot_data["boss_key_pieces"] = getattr(world, "_boss_key_pieces", 0)
     slot_data["boss_key_pieces_amount"] = getattr(world, "_boss_key_pieces_amount", 0)
     slot_data["boss_key_item"] = getattr(world, "_boss_key_item", "")
 
