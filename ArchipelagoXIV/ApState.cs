@@ -278,10 +278,14 @@ namespace ArchipelagoXIV
             savingCache = false;
         }
 
-        private string SaveFileName() => Path.Combine(
-            DalamudApi.PluginInterface.GetPluginConfigDirectory(),
-            $"{session!.ConnectionInfo.Slot}_{session.RoomState.Seed}_{session.Players.GetPlayerName(session.ConnectionInfo.Slot)}"
-        );
+        private string SaveFileName()
+        {
+            var filename = $"{session!.ConnectionInfo.Slot}_{session.RoomState.Seed}_{session.Players.GetPlayerName(session.ConnectionInfo.Slot)}";
+            foreach (var c in Path.GetInvalidFileNameChars())
+                filename = filename.Replace(c, '_');
+
+            return Path.Combine(DalamudApi.PluginInterface.GetPluginConfigDirectory(), filename);
+        }
 
         private void HandleHints(Hint[] hints)
         {
