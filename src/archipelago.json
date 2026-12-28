@@ -1,10 +1,10 @@
 {
     "game": "Final Fantasy XIV",
-    "world_version": "0.32.0",
+    "world_version": "0.32.1",
     "minimum_ap_version": "0.6.7",
     "changelog": [
-        "* Added Deep Dungeon checks.",
-        "* Assorted bug fixes related to restrictive starts.",
+        "* Fixed missing import in launcher component.",
+        "* More goals.",
         ""
     ]
 }
