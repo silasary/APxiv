@@ -23,7 +23,7 @@ from .container import APManualFile
 
 from BaseClasses import CollectionState, Entrance, ItemClassification, Item, Location
 from Options import PerGameCommonOptions
-from worlds.AutoWorld import World
+from worlds.AutoWorld import World, AutoWorldRegister
 from .hooks.Helpers import is_fishsanity_only
 from .hooks.settings import XivSettings
 
