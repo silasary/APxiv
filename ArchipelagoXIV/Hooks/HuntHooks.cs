@@ -85,7 +85,7 @@ namespace ArchipelagoXIV.Hooks
             
             if (!loc.CanClearAsCurrentClass())
             {
-                DalamudApi.Echo($"Cannot clear {location.Name} as current class");
+                DalamudApi.Echo($"Cannot clear {loc.Name} as current class");
                 return;
             }
 
