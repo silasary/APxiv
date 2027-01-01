@@ -452,6 +452,36 @@ class ManualWorld(World):
         # DataValidation after all the hooks are done but before fill
         runPreFillDataValidation(self, self.multiworld)
 
+    def post_fill(self):
+        if self.options.goal == "defeat bockman": # pyright: ignore[reportAttributeAccessIssue]
+            from Fill import swap_location_item
+
+            key_piece = next((i for i in self.multiworld.itempool if i.player == self.player and i.name in ["Under the Armor Key", "Under the Armor Key Piece"]), None)
+            if key_piece is None:
+                return
+            current_loc = key_piece.location
+            if current_loc is None:
+                # I can't see someone turning on key pieces and then using start_inventory_from_pool on it, but just in case...
+                return
+
+            all_state = self.multiworld.get_all_state()
+
+            def is_valid_candidate(loc: Location) -> bool:
+                if loc.is_event or loc.advancement or loc.locked:
+                    return False
+                return loc.can_fill(all_state, key_piece)
+
+            for sphere in reversed(list(self.multiworld.get_spheres())):
+                locs = sorted(loc for loc in sphere if is_valid_candidate(loc))
+                if not locs:
+                    continue
+                self.random.shuffle(locs)
+                candidate = locs[0]
+                swap_location_item(candidate, current_loc)
+                candidate.locked = True
+                break
+
+
     def fill_slot_data(self):
         slot_data = before_fill_slot_data({}, self, self.multiworld, self.player)
 
