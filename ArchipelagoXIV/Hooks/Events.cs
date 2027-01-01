@@ -161,7 +161,7 @@ namespace ArchipelagoXIV.Hooks
                 if (name == "Shinryu's Domain (Unreal)")
                 {
                     name = "The Minstrel's Ballad: Shinryu's Domain";
-                    Location? location = apState.AllLocations.OfType<DutyLocation>().FirstOrDefault(l => l.Content.RowId == 278);
+                    location = apState.AllLocations.OfType<DutyLocation>().FirstOrDefault(l => l.Content.RowId == 278);
                 }
                 else
                     name = name.Replace("(Unreal)", "(Extreme)");
