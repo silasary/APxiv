@@ -341,7 +341,7 @@
 	{
 		"name": "Bahamut Key",
 		"category": ["Raid Key"],
-		"count":1,
+		"count": 0,
 		"progression": true,
         "level": 50
 	},
@@ -369,7 +369,7 @@
     {
         "name": "Pandaemonium Key",
         "category": ["Raid Key"],
-        "count": 1,
+        "count": 0,
         "progression": true,
         "level": 90
     },
@@ -437,7 +437,7 @@
     {
         "name": "Dalamud Fragment Access",
         "category": ["Raid Key"],
-        "count": 0,
+        "count": 1,
         "progression": true
     },
     {
@@ -455,7 +455,7 @@
     {
         "name": "Pandaemonium Access",
         "category": ["Raid Key"],
-        "count": 0,
+        "count": 1,
         "progression": true
     },
     {
