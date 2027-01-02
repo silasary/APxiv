@@ -129,7 +129,10 @@ def before_is_location_enabled(multiworld: MultiWorld, player: int, location: di
         return False
 
     level_cap = get_int_value(multiworld, player, "level_cap")
-    if "level" in location and int(location["level"]) > level_cap:
+    dol_level_cap = get_int_value(multiworld, player, "dol_level_cap")
+    if "Fish" in location["category"][0] and int(location["level"]) > dol_level_cap:
+        return False
+    elif "level" in location and int(location["level"]) > level_cap:
         return False
     if "rank" in location and location["rank"] not in Helpers.get_option_value(multiworld, player, "huntsanity"):
         return False
@@ -148,7 +151,7 @@ def before_is_location_enabled(multiworld: MultiWorld, player: int, location: di
     if "extra_number" in location and location["extra_number"] > get_int_value(multiworld, player, "extra_dungeon_checks"):
         return False
     region_min_level = REGION_LEVEL_CAP_ADJUSTMENTS.get(location['region'])
-    if region_min_level and level_cap < region_min_level:
+    if region_min_level and max(level_cap, dol_level_cap) < region_min_level:
         return False
     if location["region"] in ["The Bozjan Southern Front", "Zadnor"] and not get_int_value(multiworld, player, "include_bozja"):
         return False
