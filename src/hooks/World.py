@@ -23,7 +23,7 @@ from ..Helpers import get_option_value, is_option_enabled
 # Object classes from Manual -- extending AP core -- representing items and locations that are used in generation
 from ..Items import ManualItem, item_name_to_item
 from ..Locations import victory_names, location_name_to_location
-from .Data import ACHIEVEMENT_FATES, UNREASONABLE_FATES, categorizedLocationNames, bait_to_fish, FILLER_NAMES, FILLER_WEIGHTS
+from .Data import ACHIEVEMENT_FATES, UNREASONABLE_FATES, categorizedLocationNames, bait_to_fish, expac_to_fish, fish_list, FILLER_NAMES, FILLER_WEIGHTS
 from .Helpers import get_int_value, is_fishing_enabled, get_excluded_jobs, get_set_value
 from .Options import LevelCap
 from .common import BOSS_GOAL_DATA, CASTER, DOH, HEALERS, MELEE, RANGED, TANKS
@@ -133,11 +133,12 @@ def before_generate_early(world: World, multiworld: MultiWorld, player: int) -> 
     has_fates = has_fatesanity or fate_count > 0
     has_duties = get_int_value(multiworld, player, 'max_party_size') > 0 and get_int_value(multiworld, player, 'duty_difficulty') > 0
     has_dungeons = get_int_value(multiworld, player, 'dungeon_count') > 0 and has_duties
-    has_fish = is_option_enabled(multiworld, player, 'fishsanity')
+    has_fish = is_option_enabled(multiworld, player, 'fishsanity') and get_int_value(multiworld, player, 'fish_percentage') > 0
     has_hunts = bool(get_option_value(multiworld, player, 'huntsanity'))
     has_potd = is_option_enabled(multiworld, player, 'include_potd') and has_duties
+    has_fish_enabled = is_option_enabled(multiworld, player, 'include_ocean_fishing') or has_fish
 
-    if not has_fates and not has_duties and not has_fish and not has_hunts and not has_potd and not goal_value:
+    if not has_fates and not has_duties and not has_fish and not has_hunts and not has_potd and not goal_value and not has_ocean:
         # We're going for a walk, we don't need to worry about restrictive start adjustments
         return
 
@@ -163,6 +164,18 @@ def before_generate_early(world: World, multiworld: MultiWorld, player: int) -> 
     ):
         world.options.deep_dungeon_sanity.value = True
 
+
+    #  Restrictive starts solvable with fishsanity percentage
+    if (
+        not has_duties
+        and not has_fates
+        and has_fish_enabled
+        and (not has_fish or get_int_value(multiworld, player, 'fish_percentage') < 5)
+    ):
+        world.options.fishsanity.value = 1
+        world.options.fish_percentage.value = 5
+    
+
     #   Host.yaml settings check
     if multiworld.players > 1 and not getattr(multiworld, "generation_is_fake", False):
         if (
@@ -172,6 +185,7 @@ def before_generate_early(world: World, multiworld: MultiWorld, player: int) -> 
             world.options.fishsanity.value = 2
             logging.warning(f"Allow Big Fish is disabled in host.yaml."
                         f" Setting Fishsanity to '{world.options.fishsanity}' for player {player} ({world.player_name})")
+
 
 
 
@@ -211,6 +225,24 @@ def before_create_regions(world: World, multiworld: MultiWorld, player: int):
 
         if not is_option_enabled(multiworld, player, "allow_main_scenario_duties"):
             world.skipped_duties.update(["Castrum Meridianum", "The Praetorium", "The Porta Decumana"])
+        
+        if is_option_enabled(multiworld, player, 'fishsanity'):
+            for expac, fishes in expac_to_fish.items():
+                included_fish = [fish for fish in fishes if location_name_to_location[fish].get('level', None) <= get_option_value(multiworld, player, "level_cap")] #change to dol level cap once merged
+                reduced_fish = []
+                fishsanity_value = get_int_value(multiworld, player, "fishsanity")
+                for fish in included_fish:
+                    if "Timed Fish" in location_name_to_location[fish].get('category') and fishsanity_value > 1:
+                        continue
+                    elif "Big Fishing" in location_name_to_location[fish].get('category') and fishsanity_value > 2:
+                        continue
+                    else:
+                        reduced_fish.append(fish)
+                count = (len(reduced_fish) * get_option_value(multiworld, player, "fish_percentage")) // 100
+                used_fish = world.random.sample(reduced_fish, count)
+                for fish in reduced_fish:
+                    if fish not in used_fish:
+                        world.skipped_duties.add(fish)
 
         fatesanity = get_int_value(multiworld, player, "fatesanity")
         if 0 < fatesanity < 3:

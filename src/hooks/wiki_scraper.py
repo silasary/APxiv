@@ -474,6 +474,19 @@ def lookup_item_name(id: int | str) -> str | Literal[False]:
         return False
     return items[str(id)]['en'].strip()
 
+def lookup_item_patch(id: int | str) -> str | Literal[False]:
+    itempatch = teamcraft_json('item-patch')
+    if str(id) not in itempatch:
+        print(f"Unable to find {str(id)} in itempatch")
+        return ""
+    patchid = itempatch[str(id)]
+    patchname = teamcraft_json('patch-names')
+    if str(patchid) not in patchname:
+        print(f"Unable to find {str(patchid)} in itempatch")
+        return ""
+    
+    return _EX_VERSION_DATA[str(patchname[str(patchid)]['ex'])][0]
+
 def query_gubal_graphql(operation_name: str, query: str, variables: dict = {}) -> dict:
     url = "https://gubal.ffxivteamcraft.com/graphql"
     response = requests.post(url, json={'operationName': operation_name, 'query': query, 'variables': variables})
@@ -550,6 +563,7 @@ def lookup_fish(id: int | str) -> dict:
         'id': int(id),
         'zones': {},
         'lvl': fishdata['level'],
+        'expansion': lookup_item_patch(fishdata['itemId'])
     }
     # if fishdata.get('recordType'):
     #     fish['category'] = fishdata['recordType']  # I think this is the category

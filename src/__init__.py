@@ -256,15 +256,74 @@ class ManualWorld(World):
                     remove_specific_item(pool, starting_item)
 
         if is_fishsanity_only(self.multiworld, self.player) and not is_option_enabled(self.multiworld, self.player, "fishsanity_disable_starting_bait"):
+            #lv 1-10 baits
             starting_baits = [
-                "Bloodworm",
                 "Crayfish Ball",
-                "Floating Minnow",
-                "Lugworm",
-                "Moth Pupa",
                 "Pill Bug",
-                "Wildfowl Fly"
+                "Bloodworm",
+                "Goby Ball"
+
             ]
+            for bait in starting_baits.copy():
+                if bait not in [item.name for item in pool]:
+                    starting_baits.remove(bait)
+            #lv 11-30 baits
+            if not starting_baits:
+                starting_baits = [
+                    "Bass Ball",\
+                    "Brass Spoon Lure",
+                    "Butterworm",
+                    "Chocobo Fly",
+                    "Crab Ball",
+                    "Crow Fly",
+                    "Floating Minnow",
+                    "Freshwater Boilie",
+                    "Lugworm",
+                    "Midge Basket",
+                    "Moth Pupa",
+                    "Rat Tail",
+                    "Saltwater Boilie",
+                    "Shrimp Cage Feeder",
+                    "Spoon Worm",
+                    "Syrphid Basket",
+                    "Wildfowl Fly"
+                ]
+                for bait in starting_baits.copy():
+                    if bait not in [item.name for item in pool]:
+                        starting_baits.remove(bait)
+
+                #lv 31-50 baits, as a backup in case all lv1-30 fish are excluded
+                if not starting_baits:
+                    starting_baits = [
+                        "Northern Krill",
+                        "Caddisfly Larva",
+                        "Balloon Bug",
+                        "Streamer",
+                        "Yumizuno",
+                        "Spinnerbait",
+                        "Rainbow Spoon Lure",
+                        "Glowworm",
+                        "Rolling Stone",
+                        "Hoverworm",
+                        "Topwater Frog",
+                        "Snurble Fly",
+                        "Mythril Spoon Lure",
+                        "Krill Cage Feeder",
+                        "Stem Borer",
+                        "Sand Gecko",
+                        "Spinner",
+                        "Heavy Steel Jig",
+                        "Wildfowl Fly",
+                        "Herring Ball",
+                        "Honey Worm",
+                        "Sand Leech",
+                        "Sinking Minnow",
+                        "Silver Spoon Lure",
+                        "Steel Jig"
+                    ]
+                    for bait in starting_baits.copy():
+                        if bait not in [item.name for item in pool]:
+                            starting_baits.remove(bait)
             try:
                 # there has to be a better way to write this and I just don't know it
                 next(filter(lambda i: i.name in starting_baits, items_started))
