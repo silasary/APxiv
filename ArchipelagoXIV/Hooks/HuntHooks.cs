@@ -82,6 +82,12 @@ namespace ArchipelagoXIV.Hooks
                 DalamudApi.PluginLog.Information($"[Hunt] {huntInfo.LocationName} is not in logic (level or region requirement not met), skipping.");
                 return;
             }
+            
+            if (!loc.CanClearAsCurrentClass())
+            {
+                DalamudApi.Echo($"[Hunt] {huntInfo.LocationName} cannot be killed as current class");
+                return;
+            }
 
             loc.Complete();
         }
